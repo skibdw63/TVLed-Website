@@ -1,0 +1,1828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVLed | Señal En Vivo, Series y Noticias</title>
+  <style>
+    :root {
+      --bg-main: #080b12;
+      --bg-card: #111827;
+      --bg-card-hover: #1a2336;
+      --accent: #00d2ff;
+      --accent-dark: #0072ff;
+      --live-red: #ef4444;
+      --premiere-gold: #f59e0b;
+      --streamkids-green: #10b981;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 11, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge-hd {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: color 0.2s;
+      cursor: pointer;
+    }
+
+    nav a:hover, nav a.active {
+      color: #fff;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .clock-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .auth-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .auth-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* StreamKids Banner */
+    .streamkids-banner {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(0, 210, 255, 0.14));
+      border-bottom: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 10px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      text-align: center;
+    }
+
+    .sk-pill {
+      background: var(--streamkids-green);
+      color: #042f2e;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 26px 5% 60px;
+    }
+
+    /* ADMIN PANEL (Oculto por defecto, solo visible para skibidiw63@gmail.com) */
+    #adminPanel {
+      display: none;
+      background: linear-gradient(145deg, #111827, #0f172a);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 32px;
+      box-shadow: 0 12px 35px rgba(0, 210, 255, 0.15);
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-header h2 {
+      font-size: 20px;
+      color: var(--accent);
+    }
+
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .admin-tab {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: var(--accent);
+      color: #080b12;
+      border-color: var(--accent);
+    }
+
+    .admin-tab-content {
+      display: none;
+    }
+
+    .admin-tab-content.active {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .admin-box {
+      background: rgba(8, 11, 18, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .admin-box h3 {
+      font-size: 15px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .admin-box label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .admin-input, .admin-select, .admin-textarea {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .admin-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .helper-hint {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Live Broadcast Hero Section */
+    .live-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .live-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .player-wrapper {
+      background: #000;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, #111c33 0%, #05070c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: #000;
+      display: none;
+    }
+
+    .stage-placeholder {
+      text-align: center;
+      padding: 24px;
+      max-width: 500px;
+    }
+
+    .stage-placeholder h2 {
+      font-size: 24px;
+      margin-bottom: 8px;
+    }
+
+    .stage-placeholder p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .live-indicator {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background: var(--live-red);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      letter-spacing: 0.8px;
+      z-index: 10;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      animation: pulse 1.4s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.85); }
+    }
+
+    .rating-overlay {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: rgba(8, 11, 18, 0.88);
+      border-left: 4px solid var(--accent);
+      padding: 6px 12px;
+      border-radius: 6px;
+      z-index: 10;
+      text-align: right;
+    }
+
+    .rating-code {
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      display: block;
+    }
+
+    .rating-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .player-bar {
+      padding: 16px 20px;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .now-playing-info h1 {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .now-playing-info p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .btn-premiere {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #080b12;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      padding: 5px 10px;
+      font-size: 11px;
+    }
+
+    /* Schedule Sidebar */
+    .schedule-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .schedule-item {
+      padding: 11px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .schedule-item.current {
+      background: rgba(0, 210, 255, 0.08);
+      border-color: rgba(0, 210, 255, 0.35);
+    }
+
+    .schedule-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .schedule-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .schedule-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Sections */
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    /* Netflix-style Portrait Cards Grid */
+    .netflix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .poster-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.22s, border-color 0.22s, box-shadow 0.22s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .poster-card:hover {
+      transform: translateY(-6px) scale(1.01);
+      border-color: var(--accent);
+      box-shadow: 0 14px 30px rgba(0, 210, 255, 0.18);
+    }
+
+    .poster-art {
+      position: relative;
+      aspect-ratio: 2 / 3;
+      background: linear-gradient(160deg, #1e3a8a, #0f172a);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+    }
+
+    .poster-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(8, 11, 18, 0.96) 5%, rgba(8, 11, 18, 0.15) 55%, rgba(8, 11, 18, 0.45) 100%);
+      pointer-events: none;
+    }
+
+    .poster-top, .poster-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .poster-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .poster-logo-img {
+      max-width: 85%;
+      max-height: 62px;
+      object-fit: contain;
+      filter: drop-shadow(0 3px 8px rgba(0,0,0,0.85));
+    }
+
+    .poster-title-fallback {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+
+    .poster-info {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .poster-info p {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .tag {
+      background: rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(255,255,255,0.18);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    .tag-sk {
+      background: var(--streamkids-green);
+      color: #042f2e;
+      border: none;
+    }
+
+    .tag-freq {
+      background: rgba(0, 210, 255, 0.2);
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Noticias Diarias Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 42px;
+    }
+
+    .show-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.2s, background 0.2s;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .show-card:hover {
+      transform: translateY(-4px);
+      background: var(--bg-card-hover);
+      border-color: rgba(0, 210, 255, 0.35);
+    }
+
+    .thumb-news {
+      height: 145px;
+      padding: 15px;
+      background: linear-gradient(135deg, #0f172a, #1d4ed8);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .thumb-title {
+      font-size: 18px;
+      font-weight: 900;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-body h4 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .card-body p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    /* Netflix Series Detail Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 6, 12, 0.86);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-y: auto;
+    }
+
+    .modal-card {
+      background: #0f172a;
+      border: 1px solid rgba(0, 210, 255, 0.3);
+      border-radius: 18px;
+      max-width: 820px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-hero {
+      position: relative;
+      padding: 28px;
+      background: linear-gradient(135deg, #1e3a8a, #0f172a);
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      gap: 22px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .modal-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #0f172a 8%, rgba(15, 23, 42, 0.65) 100%);
+    }
+
+    .modal-hero-content {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .modal-poster-mini {
+      position: relative;
+      z-index: 2;
+      width: 120px;
+      aspect-ratio: 2 / 3;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: #1e293b;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      z-index: 5;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .modal-episodes {
+      padding: 22px 28px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .episode-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .episode-row:hover {
+      background: rgba(0, 210, 255, 0.1);
+      border-color: var(--accent);
+    }
+
+    .ep-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--accent);
+      min-width: 34px;
+    }
+
+    .ep-details {
+      flex: 1;
+    }
+
+    .ep-details h4 {
+      font-size: 15px;
+      margin-bottom: 3px;
+    }
+
+    .ep-details p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Posts / Blog Feed */
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 18px;
+      margin-bottom: 40px;
+    }
+
+    .post-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .post-cat {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .post-card h4 {
+      font-size: 17px;
+      margin-bottom: 6px;
+    }
+
+    .post-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      white-space: pre-line;
+    }
+
+    .post-date {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">TV<span>LED</span></div>
+      <span class="badge-hd">SEÑAL FAMILIAR HD</span>
+    </div>
+    <nav>
+      <a class="active" onclick="switchToLive()">En Vivo</a>
+      <a href="#series">Series (Netflix Mode)</a>
+      <a href="#programas">Programas</a>
+      <a href="#noticias">Noticias Diarias</a>
+      <a href="#comunidad">Blog</a>
+    </nav>
+    <div class="header-actions">
+      <div class="clock-pill" id="headerClock">12:00:00 PM</div>
+      <button class="auth-btn" id="loginBtn">Sign In</button>
+      <button class="auth-btn" id="logoutBtn" style="display:none;">Salir</button>
+    </div>
+  </header>
+
+  <!-- Banner de StreamKids -->
+  <div class="streamkids-banner">
+    <span class="sk-pill">STREAMKIDS</span>
+    <span><strong>La Familia De Alan (TV-G)</strong> y nuestros bloques familiares también están disponibles en <strong>StreamKids</strong>.</span>
+  </div>
+
+  <main>
+    <!-- PANEL DE ADMINISTRADOR (SOLO VISIBLE PARA skibidiw63@gmail.com) -->
+    <section id="adminPanel">
+      <div class="admin-header">
+        <h2>TVLed Studio • Panel de Control (skibidiw63@gmail.com)</h2>
+        <span style="font-size:12px; color:var(--accent); font-weight:700;">Conectado a Cloud Firestore</span>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="switchAdminTab('tabSeries', this)">1. Series (Estilo Netflix)</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabProgramas', this)">2. Programas (Episodios o Periódico)</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabNoticias', this)">3. Noticias Diarias (MP4)</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. Señal En Vivo / Blog</button>
+      </div>
+
+      <!-- TAB 1: SERIES ESTILO NETFLIX -->
+      <div id="tabSeries" class="admin-tab-content active">
+        <div class="admin-box">
+          <h3>Crear Nueva Serie</h3>
+          <label>Título de la Serie</label>
+          <input type="text" id="seriesTitle" class="admin-input" placeholder="Ej. La Familia De Alan" />
+          <label>Logo de la Serie (URL o ruta ej. img/lfda-logo.png)</label>
+          <input type="text" id="seriesLogo" class="admin-input" placeholder="img/lfda-logo.png" />
+          <label>Retrato / Portada Vertical (URL o ruta ej. img/lfda-poster.jpg)</label>
+          <input type="text" id="seriesPoster" class="admin-input" placeholder="img/lfda-poster.jpg" />
+          <label>Clasificación Base</label>
+          <select id="seriesRating" class="admin-select">
+            <option value="TV-G">TV-G (Público General)</option>
+            <option value="TV-PG">TV-PG (Supervisión Parental)</option>
+            <option value="TV-14">TV-14 (Episodios Intensos)</option>
+          </select>
+          <label>¿Qué tiene la clasificación? (Descriptores)</label>
+          <input type="text" id="seriesRatingDetails" class="admin-input" placeholder="Ej. Comedia familiar, aventuras, escenas intensas en final" />
+          <label>Sinopsis de la Serie</label>
+          <textarea id="seriesDesc" class="admin-textarea" placeholder="De qué trata la serie..."></textarea>
+          <button class="btn" onclick="createSeries()">Guardar Serie en TVLed</button>
+        </div>
+
+        <div class="admin-box">
+          <h3>Agregar / Customizar Episodio de Serie</h3>
+          <label>Selecciona la Serie</label>
+          <select id="epSeriesSelect" class="admin-select">
+            <option value="">-- Crea o elige una serie --</option>
+          </select>
+          <label>Número de Temporada y Episodio</label>
+          <input type="text" id="epNumber" class="admin-input" placeholder="Ej. T1:E1" />
+          <label>Título del Episodio</label>
+          <input type="text" id="epTitle" class="admin-input" placeholder="Ej. Almuerzo con Familia" />
+          <label>Clasificación específica de este Episodio</label>
+          <select id="epRating" class="admin-select">
+            <option value="TV-G">TV-G</option>
+            <option value="TV-PG">TV-PG</option>
+            <option value="TV-14">TV-14 (Intenso)</option>
+          </select>
+          <label>¿Qué tiene este episodio? (Opcional)</label>
+          <input type="text" id="epRatingDetails" class="admin-input" placeholder="Ej. Comedia familiar / Acción y un poco de sangre" />
+          <label>Descripción / Créditos del Episodio</label>
+          <input type="text" id="epDesc" class="admin-input" placeholder="Música por MagneticHoneybee43..." />
+          <label>Archivo MP4 (ruta en tu web ej. videos/lfda-ep1.mp4 o URL)</label>
+          <input type="text" id="epMp4Url" class="admin-input" placeholder="videos/lfda-ep1.mp4" />
+          <button class="btn btn-premiere" onclick="addEpisodeToSeries()">Publicar Episodio</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: PROGRAMAS -->
+      <div id="tabProgramas" class="admin-tab-content">
+        <div class="admin-box">
+          <h3>Crear Programa de TV</h3>
+          <label>Nombre del Programa</label>
+          <input type="text" id="progTitle" class="admin-input" placeholder="Ej. Especiales TVLed / Show Semanal" />
+          <label>Logo del Programa (URL o ruta)</label>
+          <input type="text" id="progLogo" class="admin-input" placeholder="img/programa-logo.png" />
+          <label>Retrato / Portada (URL o ruta)</label>
+          <input type="text" id="progPoster" class="admin-input" placeholder="img/programa-poster.jpg" />
+          <label>Formato de Emisión</label>
+          <select id="progMode" class="admin-select" onchange="toggleProgramModeFields()">
+            <option value="episodios">Con Capítulos o Episodios</option>
+            <option value="periodico">Un solo MP4 periódico (Día / Semana / Mes / Año)</option>
+          </select>
+
+          <div id="progPeriodicFields" style="display:none; flex-direction:column; gap:8px;">
+            <label>Frecuencia de actualización</label>
+            <select id="progFrequency" class="admin-select">
+              <option value="Cada Día">Cada Día (Diario)</option>
+              <option value="Cada Semana">Cada Semana (Semanal)</option>
+              <option value="Cada Mes">Cada Mes (Mensual)</option>
+              <option value="Cada Año">Cada Año (Anual)</option>
+            </select>
+            <label>Ruta o URL del MP4 actual</label>
+            <input type="text" id="progSingleMp4" class="admin-input" placeholder="videos/programa-semana.mp4" />
+          </div>
+
+          <label>Descripción del Programa</label>
+          <textarea id="progDesc" class="admin-textarea" placeholder="Descripción del programa..."></textarea>
+          <button class="btn" onclick="createProgram()">Guardar Programa</button>
+        </div>
+
+        <div class="admin-box">
+          <h3>Agregar Capítulo o Actualizar MP4 Periódico</h3>
+          <label>Selecciona el Programa</label>
+          <select id="progTargetSelect" class="admin-select">
+            <option value="">-- Elige un programa --</option>
+          </select>
+          <label>Título del Capítulo / Edición</label>
+          <input type="text" id="progEpTitle" class="admin-input" placeholder="Ej. Capítulo 1 o Edición de esta semana" />
+          <label>Descripción</label>
+          <input type="text" id="progEpDesc" class="admin-input" placeholder="Resumen del capítulo..." />
+          <label>Archivo MP4 (ruta o URL)</label>
+          <input type="text" id="progEpMp4" class="admin-input" placeholder="videos/programa-cap1.mp4" />
+          <button class="btn btn-premiere" onclick="addContentToProgram()">Guardar MP4 en Programa</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: NOTICIAS DIARIAS MP4 -->
+      <div id="tabNoticias" class="admin-tab-content">
+        <div class="admin-box">
+          <h3>Publicar Noticias MP4 de Cada Día</h3>
+          <label>Fecha de la Edición</label>
+          <input type="date" id="newsDate" class="admin-input" />
+          <label>Titular Principal del Día</label>
+          <input type="text" id="newsTitle" class="admin-input" placeholder="Ej. Noticias TVLed — Edición Especial de Hoy" />
+          <label>Resumen de Noticias</label>
+          <textarea id="newsSummary" class="admin-textarea" placeholder="Temas de hoy en el noticiero..."></textarea>
+          <label>Archivo MP4 del Noticiero (ruta o URL)</label>
+          <input type="text" id="newsMp4Url" class="admin-input" placeholder="videos/noticias-hoy.mp4" />
+          <button class="btn" onclick="publishDailyNews()">Publicar Noticiero del Día</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: SEÑAL EN VIVO Y BLOG -->
+      <div id="tabEnVivo" class="admin-tab-content">
+        <div class="admin-box">
+          <h3>Control de Señal En Vivo / Premiere</h3>
+          <label>Título en pantalla</label>
+          <input type="text" id="adminLiveTitle" class="admin-input" value="PREMIERE EN VIVO: La Familia De Alan - Ep 1" />
+          <label>Subtítulo</label>
+          <input type="text" id="adminLiveSub" class="admin-input" value="Estreno especial por TVLed • TV-G" />
+          <label>Probar MP4 local rápido desde tu PC (D: / V:)</label>
+          <input type="file" id="adminMp4Input" accept="video/mp4,video/*" class="admin-input" />
+          <button class="btn btn-secondary" onclick="loadAdminLocalMp4()">Reproducir MP4 Local</button>
+          <button class="btn btn-premiere" onclick="publishLiveStatus(true)">Activar Banner Premiere En Vivo</button>
+          <button class="btn btn-secondary" onclick="publishLiveStatus(false)">Volver a Señal Normal</button>
+        </div>
+
+        <div class="admin-box">
+          <h3>Publicar Aviso o Entrada de Blog</h3>
+          <label>Categoría</label>
+          <select id="adminPostCategory" class="admin-select">
+            <option value="Canal">Canal TVLed</option>
+            <option value="Blog">Blog del Estudio</option>
+            <option value="Avance">Avance de Temporada</option>
+          </select>
+          <label>Título</label>
+          <input type="text" id="adminPostTitle" class="admin-input" placeholder="Título del aviso..." />
+          <label>Contenido</label>
+          <textarea id="adminPostBody" class="admin-textarea" placeholder="Escribe tu mensaje..."></textarea>
+          <button class="btn" onclick="createTvLedPost()">Publicar en Blog</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reproductor Principal + Guía -->
+    <section class="live-grid">
+      <div class="player-wrapper">
+        <div class="video-stage">
+          <div class="live-indicator" id="liveBadge">
+            <span class="dot"></span>
+            <span id="liveBadgeText">EN VIVO • TVLED</span>
+          </div>
+          <div class="rating-overlay" id="ratingOverlay">
+            <span class="rating-code" id="ratingCode">TV-G</span>
+            <span class="rating-desc" id="ratingDesc">Público General</span>
+          </div>
+
+          <video id="tvPlayer" controls playsinline></video>
+
+          <div class="stage-placeholder" id="stagePlaceholder">
+            <h2>Señal Principal TVLed</h2>
+            <p id="placeholderDesc">Selecciona una serie, programa o noticiero de abajo para reproducirlo en pantalla completa.</p>
+          </div>
+        </div>
+
+        <div class="player-bar">
+          <div class="now-playing-info">
+            <h1 id="currentTitle">Señal En Vivo — Bloque Familiar TVLed</h1>
+            <p id="currentSubtitle">Noticias TVLed • Cortes Comerciales • La Familia De Alan</p>
+          </div>
+          <button class="btn" onclick="switchToLive()">Señal En Vivo</button>
+        </div>
+      </div>
+
+      <!-- Guía de Horarios -->
+      <aside class="schedule-panel">
+        <div class="panel-header">
+          <h3>Programación de Hoy</h3>
+          <span style="font-size: 12px; color: var(--accent); font-weight: 700;">CANAL 1</span>
+        </div>
+        <div class="schedule-list">
+          <div class="schedule-item current" onclick="playVideoSource('', 'Noticias TVLed — Edición Principal', 'Resumen informativo del día', 'TV-G', 'Informativo familiar', true)">
+            <div class="schedule-time">BLOQUE 1 • EN VIVO</div>
+            <div class="schedule-title">Noticias TVLed</div>
+            <div class="schedule-desc">Las noticias de cada día en TVLed.</div>
+          </div>
+          <div class="schedule-item" onclick="playVideoSource('', 'Corte Comercial TVLed', 'Anuncios oficiales y avances', 'TV-G', 'Público General', true)">
+            <div class="schedule-time">BLOQUE 2 • COMERCIALES</div>
+            <div class="schedule-title">Anuncios TVLed</div>
+            <div class="schedule-desc">Tanda comercial entre programas.</div>
+          </div>
+          <div class="schedule-item" onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
+            <div class="schedule-time">BLOQUE 3 • ESTELAR</div>
+            <div class="schedule-title">La Familia De Alan</div>
+            <div class="schedule-desc">Explora los episodios abajo (también en StreamKids).</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Catálogo de Series (Estilo Netflix) -->
+    <section id="series">
+      <h2 class="section-title">Series Originales TVLed</h2>
+      <div class="netflix-grid" id="seriesGrid">
+        <!-- Se llena automáticamente desde Firestore + ejemplo inicial -->
+      </div>
+    </section>
+
+    <!-- Catálogo de Programas -->
+    <section id="programas">
+      <h2 class="section-title">Programas y Especiales</h2>
+      <div class="netflix-grid" id="programsGrid">
+        <!-- Se llena automáticamente desde Firestore -->
+      </div>
+    </section>
+
+    <!-- Noticias Diarias -->
+    <section id="noticias">
+      <h2 class="section-title">Noticias Diarias TVLed</h2>
+      <div class="cards-grid" id="newsGrid">
+        <!-- Se llena automáticamente desde Firestore -->
+      </div>
+    </section>
+
+    <!-- Blog y Avisos -->
+    <section id="comunidad">
+      <h2 class="section-title">Blog y Avisos del Canal</h2>
+      <div class="posts-grid" id="postsContainer">
+        <article class="post-card">
+          <span class="post-cat">Canal</span>
+          <h4>¡Bienvenidos a la nueva señal digital de TVLed!</h4>
+          <p>Disfruta nuestras series con episodios completos, programas periódicos y noticias diarias.</p>
+          <span class="post-date">TVLed Broadcasting Station</span>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL ESTILO NETFLIX PARA SERIES Y PROGRAMAS -->
+  <div class="modal-backdrop" id="detailModal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-hero" id="modalHero">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <img id="modalPosterImg" class="modal-poster-mini" src="" alt="Retrato" style="display:none;" />
+        <div class="modal-hero-content">
+          <img id="modalLogoImg" src="" alt="Logo" style="max-height:68px; max-width:260px; margin-bottom:10px; display:none;" />
+          <h2 id="modalTitle" style="font-size:26px; font-weight:900; margin-bottom:6px;">Título</h2>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;" id="modalBadges"></div>
+          <p id="modalDesc" style="font-size:13px; color:#cbd5e1;">Descripción</p>
+        </div>
+      </div>
+      <div class="modal-episodes" id="modalEpisodesList"></div>
+    </div>
+  </div>
+
+  <footer>
+    TVLed Broadcasting Station • Señal Familiar HD • Contenido disponible también en StreamKids
+  </footer>
+
+  <!-- FIREBASE SDK (Autenticación + Cloud Firestore) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc, query, orderBy, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBgfnrMIwUF_tVlA-q-cGa8e_lGVWwskls",
+      authDomain: "tvled-afda1.firebaseapp.com",
+      projectId: "tvled-afda1",
+      messagingSenderId: "871473790651",
+      appId: "1:871473790651:web:044f16edfbb21661ad739e"
+    };
+
+    const ADMIN_EMAIL = "skibidiw63@gmail.com";
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
+
+    let isAdminUser = false;
+    let allSeries = [];
+    let allPrograms = [];
+
+    // Fecha de hoy por defecto en Noticias
+    document.getElementById("newsDate").valueAsDate = new Date();
+
+    // Auth UI
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const adminPanel = document.getElementById("adminPanel");
+
+    loginBtn.addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        alert("Error al iniciar sesión: " + err.message);
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        loginBtn.style.display = "none";
+        logoutBtn.style.display = "inline-block";
+        isAdminUser = !!(user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+        adminPanel.style.display = isAdminUser ? "block" : "none";
+      } else {
+        loginBtn.style.display = "inline-block";
+        logoutBtn.style.display = "none";
+        isAdminUser = false;
+        adminPanel.style.display = "none";
+      }
+      renderSeriesCatalog();
+      renderProgramsCatalog();
+    });
+
+    function verifyAdmin() {
+      if (!auth.currentUser || auth.currentUser.email.toLowerCase() !== ADMIN_EMAIL) {
+        alert("Solo skibidiw63@gmail.com puede hacer cambios en TVLed.");
+        return false;
+      }
+      return true;
+    }
+
+    // 1. CREAR SERIE (NETFLIX MODE)
+    window.createSeries = async () => {
+      if (!verifyAdmin()) return;
+      const title = document.getElementById("seriesTitle").value.trim();
+      const logoUrl = document.getElementById("seriesLogo").value.trim();
+      const posterUrl = document.getElementById("seriesPoster").value.trim();
+      const rating = document.getElementById("seriesRating").value;
+      const ratingDetails = document.getElementById("seriesRatingDetails").value.trim();
+      const description = document.getElementById("seriesDesc").value.trim();
+
+      if (!title) return alert("Ponle un título a la serie.");
+
+      await addDoc(collection(db, "tvled_series"), {
+        title,
+        logoUrl,
+        posterUrl,
+        rating,
+        ratingDetails: ratingDetails || "Contenido familiar",
+        description,
+        episodes: [],
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("seriesTitle").value = "";
+      document.getElementById("seriesLogo").value = "";
+      document.getElementById("seriesPoster").value = "";
+      document.getElementById("seriesRatingDetails").value = "";
+      document.getElementById("seriesDesc").value = "";
+      alert("¡Serie creada! Ahora puedes agregarle sus episodios.");
+    };
+
+    // AGREGAR EPISODIO A SERIE
+    window.addEpisodeToSeries = async () => {
+      if (!verifyAdmin()) return;
+      const seriesId = document.getElementById("epSeriesSelect").value;
+      const number = document.getElementById("epNumber").value.trim() || "T1:E1";
+      const title = document.getElementById("epTitle").value.trim();
+      const rating = document.getElementById("epRating").value;
+      const ratingDetails = document.getElementById("epRatingDetails").value.trim();
+      const desc = document.getElementById("epDesc").value.trim();
+      const mp4Url = document.getElementById("epMp4Url").value.trim();
+
+      if (!seriesId || !title || !mp4Url) {
+        return alert("Elige una serie, escribe el título del episodio y pon la ruta/URL del MP4.");
+      }
+
+      await updateDoc(doc(db, "tvled_series", seriesId), {
+        episodes: arrayUnion({
+          id: Date.now().toString(),
+          number,
+          title,
+          rating,
+          ratingDetails,
+          desc,
+          mp4Url
+        })
+      });
+
+      document.getElementById("epTitle").value = "";
+      document.getElementById("epDesc").value = "";
+      document.getElementById("epMp4Url").value = "";
+      alert("¡Episodio agregado a la serie!");
+    };
+
+    // ESCUCHAR SERIES EN TIEMPO REAL
+    onSnapshot(query(collection(db, "tvled_series"), orderBy("createdAt", "desc")), (snap) => {
+      allSeries = [];
+      const select = document.getElementById("epSeriesSelect");
+      select.innerHTML = '<option value="">-- Selecciona una serie --</option>';
+
+      snap.forEach((d) => {
+        const item = { id: d.id, ...d.data() };
+        allSeries.push(item);
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = item.title;
+        select.appendChild(opt);
+      });
+      renderSeriesCatalog();
+    });
+
+    function renderSeriesCatalog() {
+      const grid = document.getElementById("seriesGrid");
+      grid.innerHTML = "";
+
+      // Tarjeta base de La Familia De Alan si aún no la creas en Firestore
+      const listToShow = allSeries.length > 0 ? allSeries : [{
+        id: "demo_lfda",
+        title: "La Familia De Alan",
+        logoUrl: "",
+        posterUrl: "",
+        rating: "TV-G",
+        ratingDetails: "Comedia familiar • Música por MagneticHoneybee43",
+        description: "Alan, Isela, Tía Gloria, Güelita Juana, Tía Yeny y Nayla viven aventuras cotidianas llenas de risa y sorpresas.",
+        episodes: [
+          {
+            number: "T1:E1",
+            title: "Almuerzo con Familia",
+            rating: "TV-G",
+            ratingDetails: "Comedia familiar",
+            desc: "Alan se despierta tarde para ir a comer a casa de su Tía Gloria y termina perdido.",
+            mp4Url: ""
+          }
+        ]
+      }];
+
+      listToShow.forEach((serie) => {
+        const card = document.createElement("article");
+        card.className = "poster-card";
+        const bgStyle = serie.posterUrl ? `background-image: url('${serie.posterUrl}');` : "";
+        const logoHtml = serie.logoUrl
+          ? `<img src="${serie.logoUrl}" class="poster-logo-img" alt="${serie.title}">`
+          : `<div class="poster-title-fallback">${serie.title}</div>`;
+
+        card.innerHTML = `
+          <div class="poster-art" style="${bgStyle}">
+            <div class="poster-top">
+              <span class="tag">${serie.rating || "TV-G"}</span>
+              <span class="tag tag-sk">STREAMKIDS</span>
+            </div>
+            <div class="poster-bottom">
+              ${logoHtml}
+            </div>
+          </div>
+          <div class="poster-info">
+            <p>${serie.ratingDetails || ""}</p>
+            <p>${serie.description || ""}</p>
+            <div class="card-meta">
+              <span>${(serie.episodes || []).length} Episodio(s) ▶</span>
+              ${isAdminUser && serie.id !== "demo_lfda" ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_series', '${serie.id}')">Borrar</button>` : ""}
+            </div>
+          </div>
+        `;
+        card.onclick = () => openSeriesModal(serie);
+        grid.appendChild(card);
+      });
+    }
+
+    // 2. CREAR PROGRAMAS (EPISODIOS O PERIÓDICO: DÍA / SEMANA / MES / AÑO)
+    window.createProgram = async () => {
+      if (!verifyAdmin()) return;
+      const title = document.getElementById("progTitle").value.trim();
+      const logoUrl = document.getElementById("progLogo").value.trim();
+      const posterUrl = document.getElementById("progPoster").value.trim();
+      const mode = document.getElementById("progMode").value;
+      const frequency = document.getElementById("progFrequency").value;
+      const singleMp4 = document.getElementById("progSingleMp4").value.trim();
+      const description = document.getElementById("progDesc").value.trim();
+
+      if (!title) return alert("Ponle un nombre al programa.");
+
+      await addDoc(collection(db, "tvled_programs"), {
+        title,
+        logoUrl,
+        posterUrl,
+        mode, // "episodios" o "periodico"
+        frequency: mode === "periodico" ? frequency : "Por Episodios",
+        singleMp4,
+        description,
+        episodes: [],
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("progTitle").value = "";
+      document.getElementById("progLogo").value = "";
+      document.getElementById("progPoster").value = "";
+      document.getElementById("progSingleMp4").value = "";
+      document.getElementById("progDesc").value = "";
+      alert("¡Programa guardado en TVLed!");
+    };
+
+    window.addContentToProgram = async () => {
+      if (!verifyAdmin()) return;
+      const progId = document.getElementById("progTargetSelect").value;
+      const title = document.getElementById("progEpTitle").value.trim();
+      const desc = document.getElementById("progEpDesc").value.trim();
+      const mp4Url = document.getElementById("progEpMp4").value.trim();
+
+      if (!progId || !mp4Url) return alert("Selecciona el programa y pon el MP4.");
+
+      const prog = allPrograms.find(p => p.id === progId);
+      if (prog && prog.mode === "periodico") {
+        await updateDoc(doc(db, "tvled_programs", progId), {
+          singleMp4: mp4Url,
+          description: desc || prog.description
+        });
+        alert("¡MP4 periódico actualizado!");
+      } else {
+        await updateDoc(doc(db, "tvled_programs", progId), {
+          episodes: arrayUnion({
+            id: Date.now().toString(),
+            number: `Cap. ${(prog?.episodes?.length || 0) + 1}`,
+            title: title || "Capítulo",
+            rating: "TV-G",
+            ratingDetails: "Programa TVLed",
+            desc,
+            mp4Url
+          })
+        });
+        alert("¡Capítulo agregado al programa!");
+      }
+
+      document.getElementById("progEpTitle").value = "";
+      document.getElementById("progEpDesc").value = "";
+      document.getElementById("progEpMp4").value = "";
+    };
+
+    onSnapshot(query(collection(db, "tvled_programs"), orderBy("createdAt", "desc")), (snap) => {
+      allPrograms = [];
+      const select = document.getElementById("progTargetSelect");
+      select.innerHTML = '<option value="">-- Selecciona un programa --</option>';
+
+      snap.forEach((d) => {
+        const item = { id: d.id, ...d.data() };
+        allPrograms.push(item);
+        const opt = document.createElement("option");
+        opt.value = d.id;
+        opt.textContent = `${item.title} (${item.frequency})`;
+        select.appendChild(opt);
+      });
+      renderProgramsCatalog();
+    });
+
+    function renderProgramsCatalog() {
+      const grid = document.getElementById("programsGrid");
+      grid.innerHTML = "";
+      if (allPrograms.length === 0) {
+        grid.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Aún no hay programas extra publicados. Agrégalos desde el panel de TVLed Studio.</p>';
+        return;
+      }
+
+      allPrograms.forEach((prog) => {
+        const card = document.createElement("article");
+        card.className = "poster-card";
+        const bgStyle = prog.posterUrl ? `background-image: url('${prog.posterUrl}');` : "";
+        const logoHtml = prog.logoUrl
+          ? `<img src="${prog.logoUrl}" class="poster-logo-img" alt="${prog.title}">`
+          : `<div class="poster-title-fallback">${prog.title}</div>`;
+
+        card.innerHTML = `
+          <div class="poster-art" style="${bgStyle}">
+            <div class="poster-top">
+              <span class="tag tag-freq">${prog.frequency.toUpperCase()}</span>
+            </div>
+            <div class="poster-bottom">
+              ${logoHtml}
+            </div>
+          </div>
+          <div class="poster-info">
+            <p>${prog.description || ""}</p>
+            <div class="card-meta">
+              <span>${prog.mode === "periodico" ? "Ver Emisión Actual ▶" : `${(prog.episodes || []).length} Capítulos ▶`}</span>
+              ${isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_programs', '${prog.id}')">Borrar</button>` : ""}
+            </div>
+          </div>
+        `;
+
+        card.onclick = () => {
+          if (prog.mode === "periodico") {
+            playVideoSource(prog.singleMp4, `${prog.title} (${prog.frequency})`, prog.description, "TV-G", prog.frequency, false);
+          } else {
+            openSeriesModal({
+              title: prog.title,
+              logoUrl: prog.logoUrl,
+              posterUrl: prog.posterUrl,
+              rating: "TV-G",
+              ratingDetails: prog.frequency,
+              description: prog.description,
+              episodes: prog.episodes || []
+            });
+          }
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    // 3. NOTICIAS DIARIAS MP4
+    window.publishDailyNews = async () => {
+      if (!verifyAdmin()) return;
+      const dateStr = document.getElementById("newsDate").value;
+      const title = document.getElementById("newsTitle").value.trim();
+      const summary = document.getElementById("newsSummary").value.trim();
+      const mp4Url = document.getElementById("newsMp4Url").value.trim();
+
+      if (!title || !mp4Url) return alert("Escribe el titular y pon el MP4 de las noticias.");
+
+      await addDoc(collection(db, "tvled_daily_news"), {
+        dateStr: dateStr || new Date().toISOString().split("T")[0],
+        title,
+        summary,
+        mp4Url,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("newsTitle").value = "";
+      document.getElementById("newsSummary").value = "";
+      document.getElementById("newsMp4Url").value = "";
+      alert("¡Noticiero diario publicado!");
+    };
+
+    onSnapshot(query(collection(db, "tvled_daily_news"), orderBy("dateStr", "desc")), (snap) => {
+      const grid = document.getElementById("newsGrid");
+      grid.innerHTML = "";
+
+      if (snap.empty) {
+        grid.innerHTML = `
+          <article class="show-card" onclick="playVideoSource('', 'Noticias TVLed — Edición Central', 'Noticiero diario grabado y editado en DaVinci Resolve', 'TV-G', 'Informativo', false)">
+            <div class="thumb-news">
+              <div><span class="tag">NOTICIAS • HOY</span></div>
+              <div class="thumb-title">Noticias TVLed</div>
+            </div>
+            <div class="card-body">
+              <div>
+                <h4>Noticiero Diario</h4>
+                <p>Las noticias del día de nuestra estación en casa.</p>
+              </div>
+              <div class="card-meta"><span>Ver Noticiero ▶</span><span>TV-G</span></div>
+            </div>
+          </article>
+        `;
+        return;
+      }
+
+      snap.forEach((d, idx) => {
+        const news = d.data();
+        const card = document.createElement("article");
+        card.className = "show-card";
+        card.innerHTML = `
+          <div class="thumb-news">
+            <div style="display:flex; justify-content:space-between;">
+              <span class="tag">${idx === 0 ? "EDICIÓN DE HOY" : news.dateStr}</span>
+              <span class="tag">TV-G</span>
+            </div>
+            <div class="thumb-title">${news.title}</div>
+          </div>
+          <div class="card-body">
+            <div>
+              <h4>Fecha: ${news.dateStr}</h4>
+              <p>${news.summary || "Resumen informativo del día en TVLed."}</p>
+            </div>
+            <div class="card-meta">
+              <span>Reproducir MP4 ▶</span>
+              ${isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_daily_news', '${d.id}')">Borrar</button>` : ""}
+            </div>
+          </div>
+        `;
+        card.onclick = () => playVideoSource(news.mp4Url, `${news.title} (${news.dateStr})`, news.summary, "TV-G", "Noticiero Diario", false);
+        grid.appendChild(card);
+      });
+    });
+
+    // 4. SEÑAL EN VIVO Y BLOG
+    onSnapshot(doc(db, "tvled_config", "live_status"), (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      document.getElementById("currentTitle").textContent = data.title || "Señal En Vivo — TVLed";
+      document.getElementById("currentSubtitle").textContent = data.subtitle || "Programación Familiar TVLed";
+      const badge = document.getElementById("liveBadge");
+      const badgeText = document.getElementById("liveBadgeText");
+
+      if (data.isPremiere) {
+        badge.style.background = "#f59e0b";
+        badge.style.color = "#080b12";
+        badgeText.textContent = "PREMIERE EN VIVO • LFDA";
+      } else {
+        badge.style.background = "#ef4444";
+        badge.style.color = "#ffffff";
+        badgeText.textContent = "EN VIVO • TVLED";
+      }
+    });
+
+    window.publishLiveStatus = async (isPremiere) => {
+      if (!verifyAdmin()) return;
+      const title = isPremiere
+        ? document.getElementById("adminLiveTitle").value
+        : "Señal En Vivo — Bloque Familiar TVLed";
+      const subtitle = isPremiere
+        ? document.getElementById("adminLiveSub").value
+        : "Noticias TVLed • Cortes Comerciales • La Familia De Alan";
+
+      await setDoc(doc(db, "tvled_config", "live_status"), {
+        isPremiere,
+        title,
+        subtitle,
+        updatedAt: serverTimestamp()
+      });
+      alert(isPremiere ? "¡Premiere activada!" : "Señal normal restaurada.");
+    };
+
+    const postsQuery = query(collection(db, "tvled_posts"), orderBy("createdAt", "desc"));
+    onSnapshot(postsQuery, (snapshot) => {
+      const container = document.getElementById("postsContainer");
+      if (snapshot.empty) return;
+      container.innerHTML = "";
+      snapshot.forEach((docSnap) => {
+        const post = docSnap.data();
+        const card = document.createElement("article");
+        card.className = "post-card";
+        card.innerHTML = `
+          <span class="post-cat">${post.category || "Canal"}</span>
+          <h4>${post.title}</h4>
+          <p>${post.body}</p>
+          <span class="post-date">Publicado por TVLed Oficial</span>
+        `;
+        container.appendChild(card);
+      });
+    });
+
+    window.createTvLedPost = async () => {
+      if (!verifyAdmin()) return;
+      const category = document.getElementById("adminPostCategory").value;
+      const title = document.getElementById("adminPostTitle").value.trim();
+      const body = document.getElementById("adminPostBody").value.trim();
+      if (!title || !body) return alert("Completa el título y el contenido.");
+
+      await addDoc(collection(db, "tvled_posts"), {
+        category,
+        title,
+        body,
+        author: auth.currentUser.email,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("adminPostTitle").value = "";
+      document.getElementById("adminPostBody").value = "";
+      alert("¡Post publicado!");
+    };
+
+    window.deleteDocItem = async (colName, docId) => {
+      if (!verifyAdmin()) return;
+      if (confirm("¿Seguro que quieres eliminar esto?")) {
+        await deleteDoc(doc(db, colName, docId));
+      }
+    };
+  </script>
+
+  <!-- Lógica de interfaz, modal Netflix y reproductor MP4 -->
+  <script>
+    function updateHeaderClock() {
+      const now = new Date();
+      let hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+      document.getElementById('headerClock').textContent = `${hours}:${minutes}:${seconds} ${ampm}`;
+    }
+    setInterval(updateHeaderClock, 1000);
+    updateHeaderClock();
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+      document.querySelectorAll(".admin-tab-content").forEach(c => c.classList.remove("active"));
+      btnEl.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function toggleProgramModeFields() {
+      const mode = document.getElementById("progMode").value;
+      document.getElementById("progPeriodicFields").style.display = mode === "periodico" ? "flex" : "none";
+    }
+
+    function openSeriesModal(serie) {
+      const modal = document.getElementById("detailModal");
+      const hero = document.getElementById("modalHero");
+      const posterImg = document.getElementById("modalPosterImg");
+      const logoImg = document.getElementById("modalLogoImg");
+      const titleEl = document.getElementById("modalTitle");
+      const badgesEl = document.getElementById("modalBadges");
+      const descEl = document.getElementById("modalDesc");
+      const epList = document.getElementById("modalEpisodesList");
+
+      hero.style.backgroundImage = serie.posterUrl ? `url('${serie.posterUrl}')` : "linear-gradient(135deg, #1e3a8a, #0f172a)";
+
+      if (serie.posterUrl) {
+        posterImg.src = serie.posterUrl;
+        posterImg.style.display = "block";
+      } else {
+        posterImg.style.display = "none";
+      }
+
+      if (serie.logoUrl) {
+        logoImg.src = serie.logoUrl;
+        logoImg.style.display = "block";
+        titleEl.style.display = "none";
+      } else {
+        logoImg.style.display = "none";
+        titleEl.style.display = "block";
+        titleEl.textContent = serie.title;
+      }
+
+      badgesEl.innerHTML = `
+        <span class="tag">${serie.rating || "TV-G"}</span>
+        <span class="tag tag-freq">${serie.ratingDetails || "Contenido Familiar"}</span>
+        <span class="tag tag-sk">STREAMKIDS</span>
+      `;
+      descEl.textContent = serie.description || "";
+
+      epList.innerHTML = `<h3 style="font-size:16px; color:var(--accent); margin-bottom:4px;">Episodios Disponibles</h3>`;
+      const episodes = serie.episodes || [];
+
+      if (episodes.length === 0) {
+        epList.innerHTML += `<p style="font-size:13px; color:var(--text-muted);">Aún no se han agregado episodios MP4 a esta serie.</p>`;
+      } else {
+        episodes.forEach((ep) => {
+          const row = document.createElement("div");
+          row.className = "episode-row";
+          row.innerHTML = `
+            <div class="ep-num">${ep.number || "EP"}</div>
+            <div class="ep-details">
+              <h4>${ep.title} <span class="tag" style="margin-left:6px;">${ep.rating || serie.rating || "TV-G"}</span></h4>
+              <p>${ep.ratingDetails ? `<strong>[${ep.ratingDetails}]</strong> ` : ""}${ep.desc || ""}</p>
+            </div>
+            <button class="btn">▶ Ver</button>
+          `;
+          row.onclick = () => {
+            closeModal();
+            playVideoSource(
+              ep.mp4Url,
+              `${serie.title} — ${ep.number}: ${ep.title}`,
+              ep.desc || serie.description,
+              ep.rating || serie.rating || "TV-G",
+              ep.ratingDetails || serie.ratingDetails || "Público General",
+              false
+            );
+          };
+          epList.appendChild(row);
+        });
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("detailModal").style.display = "none";
+    }
+
+    function playVideoSource(mp4Url, title, subtitle, rating, ratingDetails, isLive) {
+      const videoEl = document.getElementById("tvPlayer");
+      const placeholder = document.getElementById("stagePlaceholder");
+
+      document.getElementById("currentTitle").textContent = title;
+      document.getElementById("currentSubtitle").textContent = subtitle || "TVLed Broadcasting Station";
+      document.getElementById("ratingCode").textContent = rating || "TV-G";
+      document.getElementById("ratingDesc").textContent = ratingDetails || "Público General";
+
+      const badge = document.getElementById("liveBadge");
+      const badgeText = document.getElementById("liveBadgeText");
+      if (isLive) {
+        badge.style.background = "#ef4444";
+        badge.style.color = "#fff";
+        badgeText.textContent = "EN VIVO • TVLED";
+      } else {
+        badge.style.background = "#0072ff";
+        badge.style.color = "#fff";
+        badgeText.textContent = "ON DEMAND • TVLED";
+      }
+
+      if (mp4Url) {
+        videoEl.src = mp4Url;
+        videoEl.style.display = "block";
+        placeholder.style.display = "none";
+        videoEl.play().catch(() => {});
+      } else {
+        videoEl.pause();
+        videoEl.style.display = "none";
+        placeholder.style.display = "block";
+        document.getElementById("placeholderDesc").textContent = "Este episodio aún no tiene archivo MP4 vinculado. Agrégalo desde TVLed Studio.";
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function loadAdminLocalMp4() {
+      const file = document.getElementById("adminMp4Input").files[0];
+      if (!file) return alert("Selecciona un MP4 de tu computadora.");
+      const url = URL.createObjectURL(file);
+      playVideoSource(url, `Vista Previa: ${file.name}`, "Reproducción local desde PC • TVLed Studio", "TV-G", "Vista Previa", false);
+    }
+
+    function switchToLive() {
+      playVideoSource(
+        "",
+        "Señal En Vivo — Bloque Familiar TVLed",
+        "Noticias TVLed • Cortes Comerciales • La Familia De Alan",
+        "TV-G",
+        "Público General",
+        true
+      );
+    }
+  </script>
+</body>
+</html>
