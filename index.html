@@ -984,7 +984,7 @@
         <button class="admin-tab active" onclick="switchAdminTab('tabSeries', this)">1. Series, Temporadas y Versiones</button>
         <button class="admin-tab" onclick="switchAdminTab('tabProgramas', this)">2. Programas (Episodios o Periódico)</button>
         <button class="admin-tab" onclick="switchAdminTab('tabNoticias', this)">3. Noticias Diarias (MP4)</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. Señal En Vivo / Blog</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. Transmisión Global En Vivo / Blog</button>
       </div>
 
       <!-- TAB 1: SERIES ESTILO NETFLIX + TEMPORADAS + VERSIONES -->
@@ -1065,7 +1065,7 @@
 
           <!-- VERSIONES (GRATIS PÚBLICA Y PAGADA FIRMADA) -->
           <div class="version-builder-row">
-            <label style="color:var(--accent);">Versión 1: Edición Gratis Pública (MP4 Global)</label>
+            <label style="color:var(--accent);">Versión 1: Edición Gratis Pública (MP4)</label>
             <input type="text" id="epMp4Public" class="admin-input" placeholder="videos/lfda-avance.mp4" />
           </div>
 
@@ -1144,19 +1144,23 @@
         </div>
       </div>
 
-      <!-- TAB 4: SEÑAL EN VIVO Y BLOG -->
+      <!-- TAB 4: TRANSMISIÓN GLOBAL EN VIVO Y BLOG -->
       <div id="tabEnVivo" class="admin-tab-content">
         <div class="admin-box">
-          <h3>Control de Señal En Vivo / Premiere</h3>
+          <h3>Transmisión Global En Vivo (Sincronizada para todos)</h3>
           <label>Título en pantalla</label>
-          <input type="text" id="adminLiveTitle" class="admin-input" value="PREMIERE EN VIVO: La Familia De Alan - Ep 1" />
+          <input type="text" id="adminLiveTitle" class="admin-input" value="PREMIERE EN VIVO: La Familia De Alan - Avance" />
           <label>Subtítulo</label>
-          <input type="text" id="adminLiveSub" class="admin-input" value="Estreno especial por TVLed • TV-G" />
-          <label>Probar MP4 local rápido desde tu PC (D:\TVLed Website\videos)</label>
+          <input type="text" id="adminLiveSub" class="admin-input" value="Transmisión Global TVLed • TV-G" />
+          <label style="color:var(--accent);">Ruta MP4 en GitHub para transmitir a TODOS (ej. videos/lfda-avance.mp4)</label>
+          <input type="text" id="adminLiveMp4Url" class="admin-input" placeholder="videos/lfda-avance.mp4" />
+          <button class="btn btn-premiere" onclick="publishLiveStatus(true)">Transmitir MP4 en Vivo (Global)</button>
+          <button class="btn btn-secondary" onclick="publishLiveStatus(false)">Detener Transmisión / Señal Normal</button>
+
+          <hr style="border:0; border-top:1px solid var(--border); margin:6px 0;" />
+          <label>Vista previa rápida SOLO en tu PC (Local):</label>
           <input type="file" id="adminMp4Input" accept="video/mp4,video/*" class="admin-input" />
-          <button class="btn btn-secondary" onclick="loadAdminLocalMp4()">Reproducir MP4 Local</button>
-          <button class="btn btn-premiere" onclick="publishLiveStatus(true)">Activar Banner Premiere En Vivo</button>
-          <button class="btn btn-secondary" onclick="publishLiveStatus(false)">Volver a Señal Normal</button>
+          <button class="btn btn-secondary" onclick="loadAdminLocalMp4()">Probar MP4 Local en mi PC</button>
         </div>
 
         <div class="admin-box">
@@ -1203,9 +1207,9 @@
             <p id="currentSubtitle">Noticias TVLed • Cortes Comerciales • La Familia De Alan</p>
           </div>
           <div class="player-controls-right">
-            <!-- Selector Global vs Local -->
-            <div class="mode-pill-group" title="Elige reproducción Global (GitHub/Web) o Local (archivo en tu PC)">
-              <button type="button" id="btnModeGlobal" class="mode-pill-btn active" onclick="setPlaybackMode('global')">Global</button>
+            <!-- Selector Global (Transmisión En Vivo) vs Local (Archivo en PC) -->
+            <div class="mode-pill-group" title="Global sincroniza la transmisión en vivo; Local abre un MP4 desde tu computadora">
+              <button type="button" id="btnModeGlobal" class="mode-pill-btn active" onclick="setPlaybackMode('global')">Global (En Vivo)</button>
               <button type="button" id="btnModeLocal" class="mode-pill-btn" onclick="setPlaybackMode('local')">Local (PC)</button>
             </div>
             <input type="file" id="quickLocalPicker" accept="video/mp4,video/*" style="display:none;" onchange="handleQuickLocalFile(event)" />
@@ -1222,10 +1226,10 @@
           <span style="font-size: 12px; color: var(--accent); font-weight: 700;">CANAL 1</span>
         </div>
         <div class="schedule-list">
-          <div class="schedule-item current" onclick="playVideoSource('', 'Noticias TVLed — Edición Principal', 'Resumen informativo del día', 'TV-G', 'Informativo familiar', true)">
-            <div class="schedule-time">BLOQUE 1 • EN VIVO</div>
-            <div class="schedule-title">Noticias TVLed</div>
-            <div class="schedule-desc">Las noticias de cada día en TVLed.</div>
+          <div class="schedule-item current" onclick="switchToLive()">
+            <div class="schedule-time">BLOQUE 1 • TRANSMISIÓN GLOBAL</div>
+            <div class="schedule-title">Señal En Vivo TVLed</div>
+            <div class="schedule-desc">Sincronizado en tiempo real para todos los espectadores.</div>
           </div>
           <div class="schedule-item" onclick="playVideoSource('', 'Corte Comercial TVLed', 'Anuncios oficiales y avances', 'TV-G', 'Público General', true)">
             <div class="schedule-time">BLOQUE 2 • COMERCIALES</div>
@@ -1294,7 +1298,7 @@
           <select id="modalSeasonSelector" class="version-select" onchange="renderModalContent()"></select>
         </div>
         <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted);">
-          <span>Modo actual: <strong id="modalModeLabel" style="color:#fff;">Global (Web)</strong></span>
+          <span>Modo actual: <strong id="modalModeLabel" style="color:#fff;">Global (Web / En Vivo)</strong></span>
         </div>
       </div>
 
@@ -1331,6 +1335,7 @@
     window.allSeries = [];
     window.allPrograms = [];
     window.currentModalSerie = null;
+    window.latestLiveBroadcast = null;
 
     document.getElementById("newsDate").valueAsDate = new Date();
 
@@ -1488,7 +1493,7 @@
       if (!verifyAdmin()) return;
       const seriesId = document.getElementById("epSeriesSelect").value;
       const editEpId = document.getElementById("editEpisodeId").value;
-      const kind = document.getElementById("epKind").value; // "trailer" o "episode"
+      const kind = document.getElementById("epKind").value;
       const season = kind === "trailer" ? "Tráilers y Avances" : (document.getElementById("epSeasonSelect").value || "Temporada 1");
       const number = document.getElementById("epNumber").value.trim() || (kind === "trailer" ? "AVANCE" : "T1:E1");
       const title = document.getElementById("epTitle").value.trim();
@@ -1924,42 +1929,42 @@
       });
     });
 
-    // 4. SEÑAL EN VIVO Y BLOG
+    // 4. TRANSMISIÓN GLOBAL EN VIVO SINCRONIZADA Y BLOG
     onSnapshot(doc(db, "tvled_config", "live_status"), (snap) => {
       if (!snap.exists()) return;
       const data = snap.data();
-      document.getElementById("currentTitle").textContent = data.title || "Señal En Vivo — TVLed";
-      document.getElementById("currentSubtitle").textContent = data.subtitle || "Programación Familiar TVLed";
-      const badge = document.getElementById("liveBadge");
-      const badgeText = document.getElementById("liveBadgeText");
-
-      if (data.isPremiere) {
-        badge.style.background = "#f59e0b";
-        badge.style.color = "#080b12";
-        badgeText.textContent = "PREMIERE EN VIVO • LFDA";
-      } else {
-        badge.style.background = "#ef4444";
-        badge.style.color = "#ffffff";
-        badgeText.textContent = "EN VIVO • TVLED";
+      window.latestLiveBroadcast = data;
+      if (data.mp4Url) {
+        document.getElementById("adminLiveMp4Url").value = data.mp4Url;
       }
+      applyLiveBroadcast(data);
     });
 
     window.publishLiveStatus = async (isPremiere) => {
       if (!verifyAdmin()) return;
       const title = isPremiere
-        ? document.getElementById("adminLiveTitle").value
+        ? document.getElementById("adminLiveTitle").value.trim()
         : "Señal En Vivo — Bloque Familiar TVLed";
       const subtitle = isPremiere
-        ? document.getElementById("adminLiveSub").value
+        ? document.getElementById("adminLiveSub").value.trim()
         : "Noticias TVLed • Cortes Comerciales • La Familia De Alan";
+      const mp4Url = isPremiere
+        ? document.getElementById("adminLiveMp4Url").value.trim()
+        : "";
+
+      if (isPremiere && !mp4Url) {
+        return alert("Escribe la ruta del MP4 subido a GitHub (ej. videos/lfda-avance.mp4) para transmitirlo en Global.");
+      }
 
       await setDoc(doc(db, "tvled_config", "live_status"), {
         isPremiere,
         title,
         subtitle,
+        mp4Url,
+        startedAtMs: isPremiere ? Date.now() : 0,
         updatedAt: serverTimestamp()
       });
-      alert(isPremiere ? "¡Premiere activada!" : "Señal normal restaurada.");
+      alert(isPremiere ? "¡Transmisión Global En Vivo iniciada para todos!" : "Señal normal restaurada.");
     };
 
     const postsQuery = query(collection(db, "tvled_posts"), orderBy("createdAt", "desc"));
@@ -2009,7 +2014,7 @@
     };
   </script>
 
-  <!-- Lógica de interfaz, Temporadas, Versiones, Global/Local y Reproductor -->
+  <!-- Lógica de interfaz, Temporadas, Versiones, Global En Vivo / Local y Reproductor -->
   <script>
     let currentPlaybackMode = "global"; // "global" o "local"
     let pendingLocalMeta = null;
@@ -2057,7 +2062,7 @@
       });
     }
 
-    // MODO GLOBAL VS LOCAL (PC)
+    // MODO GLOBAL (TRANSMISIÓN EN VIVO) VS LOCAL (PC)
     function setPlaybackMode(mode) {
       currentPlaybackMode = mode;
       document.getElementById("btnModeGlobal").classList.toggle("active", mode === "global");
@@ -2065,7 +2070,10 @@
       document.getElementById("pickLocalFileBtn").style.display = mode === "local" ? "inline-block" : "none";
       const modalLabel = document.getElementById("modalModeLabel");
       if (modalLabel) {
-        modalLabel.textContent = mode === "local" ? "Local (Desde tu PC)" : "Global (GitHub / Web)";
+        modalLabel.textContent = mode === "local" ? "Local (Desde tu PC)" : "Global (Web / En Vivo)";
+      }
+      if (mode === "global" && window.latestLiveBroadcast && window.latestLiveBroadcast.isPremiere) {
+        applyLiveBroadcast(window.latestLiveBroadcast);
       }
     }
 
@@ -2081,6 +2089,48 @@
       };
       pendingLocalMeta = null;
       playVideoSource(localUrl, `${meta.title} [LOCAL]`, meta.subtitle, meta.rating, meta.ratingDetails, false, true);
+    }
+
+    // APLICAR TRANSMISIÓN GLOBAL SINCRONIZADA EN TIEMPO REAL
+    function applyLiveBroadcast(data) {
+      if (!data) return;
+      const videoEl = document.getElementById("tvPlayer");
+      const placeholder = document.getElementById("stagePlaceholder");
+      const badge = document.getElementById("liveBadge");
+      const badgeText = document.getElementById("liveBadgeText");
+
+      document.getElementById("currentTitle").textContent = data.title || "Señal En Vivo — TVLed";
+      document.getElementById("currentSubtitle").textContent = data.subtitle || "Programación Familiar TVLed";
+      document.getElementById("ratingCode").textContent = "TV-G";
+      document.getElementById("ratingDesc").textContent = data.isPremiere ? "Transmisión Global" : "Público General";
+
+      if (data.isPremiere && data.mp4Url) {
+        badge.style.background = "#f59e0b";
+        badge.style.color = "#080b12";
+        badgeText.textContent = "EN VIVO GLOBAL • TVLED";
+
+        if (currentPlaybackMode === "local") return;
+
+        videoEl.src = data.mp4Url;
+        videoEl.style.display = "block";
+        placeholder.style.display = "none";
+
+        const elapsedSec = data.startedAtMs ? Math.max(0, (Date.now() - data.startedAtMs) / 1000) : 0;
+        videoEl.onloadedmetadata = () => {
+          if (videoEl.duration && elapsedSec < videoEl.duration) {
+            videoEl.currentTime = elapsedSec;
+          }
+          videoEl.play().catch(() => {});
+        };
+      } else {
+        badge.style.background = "#ef4444";
+        badge.style.color = "#ffffff";
+        badgeText.textContent = "EN VIVO • TVLED";
+        videoEl.pause();
+        videoEl.style.display = "none";
+        placeholder.style.display = "block";
+        document.getElementById("placeholderDesc").textContent = "Selecciona una serie, programa o noticiero de abajo para reproducirlo en pantalla completa.";
+      }
     }
 
     // MODAL DE SERIE CON TEMPORADAS, TRÁILERS Y VERSIONES
@@ -2121,7 +2171,6 @@
       `;
       descEl.textContent = serie.description || "";
 
-      // Llenar selector de temporadas
       const seasons = serie.seasons && serie.seasons.length > 0 ? serie.seasons : ["Temporada 1"];
       seasonSelector.innerHTML = "";
       seasons.forEach(sn => {
@@ -2131,7 +2180,7 @@
         seasonSelector.appendChild(opt);
       });
 
-      document.getElementById("modalModeLabel").textContent = currentPlaybackMode === "local" ? "Local (Desde tu PC)" : "Global (GitHub / Web)";
+      document.getElementById("modalModeLabel").textContent = currentPlaybackMode === "local" ? "Local (Desde tu PC)" : "Global (Web / En Vivo)";
       renderModalContent();
       modal.style.display = "flex";
     }
@@ -2148,7 +2197,6 @@
 
       epList.innerHTML = "";
 
-      // SECCIÓN 1: TRÁILERS Y AVANCES
       if (trailers.length > 0) {
         const trHeader = document.createElement("h3");
         trHeader.style.cssText = "font-size:15px; color:var(--premiere-gold); margin-bottom:2px;";
@@ -2157,7 +2205,6 @@
         trailers.forEach(item => epList.appendChild(buildEpisodeRow(serie, item)));
       }
 
-      // SECCIÓN 2: EPISODIOS DE LA TEMPORADA ELEGIDA
       const epHeader = document.createElement("h3");
       epHeader.style.cssText = "font-size:15px; color:var(--accent); margin-top:6px; margin-bottom:2px;";
       epHeader.textContent = `${selectedSeason} — Episodios`;
@@ -2284,6 +2331,7 @@
       }
 
       if (mp4Url) {
+        videoEl.onloadedmetadata = null;
         videoEl.src = mp4Url;
         videoEl.style.display = "block";
         placeholder.style.display = "none";
@@ -2306,6 +2354,12 @@
     }
 
     function switchToLive() {
+      setPlaybackMode("global");
+      if (window.latestLiveBroadcast && window.latestLiveBroadcast.isPremiere && window.latestLiveBroadcast.mp4Url) {
+        applyLiveBroadcast(window.latestLiveBroadcast);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       playVideoSource(
         "",
         "Señal En Vivo — Bloque Familiar TVLed",
