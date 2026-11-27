@@ -159,7 +159,7 @@
       padding: 26px 5% 60px;
     }
 
-    /* ADMIN PANEL (Oculto por defecto, solo visible para skibidiw63@gmail.com) */
+    /* ADMIN PANEL */
     #adminPanel {
       display: none;
       background: linear-gradient(145deg, #111827, #0f172a);
@@ -216,12 +216,12 @@
 
     .admin-tab-content.active {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 18px;
     }
 
     .admin-box {
-      background: rgba(8, 11, 18, 0.8);
+      background: rgba(8, 11, 18, 0.85);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
@@ -234,6 +234,9 @@
       font-size: 15px;
       color: #fff;
       margin-bottom: 2px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .admin-box label {
@@ -253,13 +256,18 @@
     }
 
     .admin-textarea {
-      min-height: 70px;
+      min-height: 68px;
       resize: vertical;
     }
 
-    .helper-hint {
-      font-size: 11px;
-      color: #64748b;
+    .version-builder-row {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
 
     /* Live Broadcast Hero Section */
@@ -397,6 +405,37 @@
       color: var(--text-muted);
     }
 
+    .player-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill-group {
+      display: inline-flex;
+      background: #080b12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+    }
+
+    .mode-pill-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-pill-btn.active {
+      background: var(--accent);
+      color: #080b12;
+    }
+
     .btn {
       background: linear-gradient(135deg, var(--accent-dark), var(--accent));
       color: #fff;
@@ -422,6 +461,15 @@
     .btn-secondary {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
+      color: #fff;
+    }
+
+    .btn-edit {
+      background: rgba(0, 210, 255, 0.18);
+      border: 1px solid rgba(0, 210, 255, 0.45);
+      color: var(--accent);
+      padding: 5px 10px;
+      font-size: 11px;
     }
 
     .btn-danger {
@@ -607,6 +655,12 @@
       border: none;
     }
 
+    .tag-vip {
+      background: linear-gradient(135deg, #d97706, #f59e0b);
+      color: #080b12;
+      border: none;
+    }
+
     .tag-freq {
       background: rgba(0, 210, 255, 0.2);
       color: var(--accent);
@@ -621,6 +675,7 @@
       color: var(--accent);
       font-weight: 700;
       margin-top: 4px;
+      gap: 6px;
     }
 
     /* Noticias Diarias Grid */
@@ -700,18 +755,18 @@
       background: #0f172a;
       border: 1px solid rgba(0, 210, 255, 0.3);
       border-radius: 18px;
-      max-width: 820px;
+      max-width: 860px;
       width: 100%;
       overflow: hidden;
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
-      max-height: 90vh;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
     }
 
     .modal-hero {
       position: relative;
-      padding: 28px;
+      padding: 26px 28px;
       background: linear-gradient(135deg, #1e3a8a, #0f172a);
       background-size: cover;
       background-position: center;
@@ -738,7 +793,7 @@
     .modal-poster-mini {
       position: relative;
       z-index: 2;
-      width: 120px;
+      width: 115px;
       aspect-ratio: 2 / 3;
       border-radius: 10px;
       object-fit: cover;
@@ -761,8 +816,19 @@
       cursor: pointer;
     }
 
+    .modal-toolbar {
+      padding: 14px 28px;
+      background: rgba(8, 11, 18, 0.75);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
     .modal-episodes {
-      padding: 22px 28px;
+      padding: 20px 28px 28px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -778,24 +844,25 @@
       border: 1px solid var(--border);
       padding: 14px 16px;
       border-radius: 12px;
-      cursor: pointer;
       transition: background 0.2s, border-color 0.2s;
+      flex-wrap: wrap;
     }
 
     .episode-row:hover {
-      background: rgba(0, 210, 255, 0.1);
+      background: rgba(0, 210, 255, 0.08);
       border-color: var(--accent);
     }
 
     .ep-num {
-      font-size: 18px;
+      font-size: 16px;
       font-weight: 900;
       color: var(--accent);
-      min-width: 34px;
+      min-width: 54px;
     }
 
     .ep-details {
       flex: 1;
+      min-width: 200px;
     }
 
     .ep-details h4 {
@@ -806,6 +873,23 @@
     .ep-details p {
       font-size: 12px;
       color: var(--text-muted);
+    }
+
+    .ep-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-select {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
     }
 
     /* Posts / Blog Feed */
@@ -897,16 +981,21 @@
       </div>
 
       <div class="admin-tabs">
-        <button class="admin-tab active" onclick="switchAdminTab('tabSeries', this)">1. Series (Estilo Netflix)</button>
+        <button class="admin-tab active" onclick="switchAdminTab('tabSeries', this)">1. Series, Temporadas y Versiones</button>
         <button class="admin-tab" onclick="switchAdminTab('tabProgramas', this)">2. Programas (Episodios o Periódico)</button>
         <button class="admin-tab" onclick="switchAdminTab('tabNoticias', this)">3. Noticias Diarias (MP4)</button>
         <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. Señal En Vivo / Blog</button>
       </div>
 
-      <!-- TAB 1: SERIES ESTILO NETFLIX -->
+      <!-- TAB 1: SERIES ESTILO NETFLIX + TEMPORADAS + VERSIONES -->
       <div id="tabSeries" class="admin-tab-content active">
+        <!-- CAJA A: CREAR / EDITAR SERIE -->
         <div class="admin-box">
-          <h3>Crear Nueva Serie</h3>
+          <h3>
+            <span id="seriesFormTitle">Crear Nueva Serie</span>
+            <button type="button" id="cancelSeriesEditBtn" class="btn btn-secondary" style="display:none; padding:4px 8px; font-size:11px;" onclick="resetSeriesForm()">Cancelar Edición</button>
+          </h3>
+          <input type="hidden" id="editSeriesId" value="" />
           <label>Título de la Serie</label>
           <input type="text" id="seriesTitle" class="admin-input" placeholder="Ej. La Familia De Alan" />
           <label>Logo de la Serie (URL o ruta ej. img/lfda-logo.png)</label>
@@ -923,32 +1012,70 @@
           <input type="text" id="seriesRatingDetails" class="admin-input" placeholder="Ej. Comedia familiar, aventuras, escenas intensas en final" />
           <label>Sinopsis de la Serie</label>
           <textarea id="seriesDesc" class="admin-textarea" placeholder="De qué trata la serie..."></textarea>
-          <button class="btn" onclick="createSeries()">Guardar Serie en TVLed</button>
+          <button class="btn" id="saveSeriesBtn" onclick="saveSeries()">Guardar Serie en TVLed</button>
         </div>
 
+        <!-- CAJA B: CREAR TEMPORADAS EN UNA SERIE -->
         <div class="admin-box">
-          <h3>Agregar / Customizar Episodio de Serie</h3>
+          <h3>Crear / Administrar Temporadas</h3>
           <label>Selecciona la Serie</label>
-          <select id="epSeriesSelect" class="admin-select">
-            <option value="">-- Crea o elige una serie --</option>
+          <select id="seasonSeriesSelect" class="admin-select" onchange="renderAdminSeasonsList()">
+            <option value="">-- Elige una serie --</option>
           </select>
-          <label>Número de Temporada y Episodio</label>
-          <input type="text" id="epNumber" class="admin-input" placeholder="Ej. T1:E1" />
-          <label>Título del Episodio</label>
-          <input type="text" id="epTitle" class="admin-input" placeholder="Ej. Almuerzo con Familia" />
-          <label>Clasificación específica de este Episodio</label>
+          <label>Nombre de la Nueva Temporada</label>
+          <input type="text" id="newSeasonName" class="admin-input" placeholder="Ej. Temporada 1, Temporada 2, Especiales" />
+          <button class="btn btn-secondary" onclick="createSeasonForSeries()">+ Agregar Temporada</button>
+          <div id="adminSeasonsList" style="display:flex; flex-direction:column; gap:6px; margin-top:6px;"></div>
+        </div>
+
+        <!-- CAJA C: AGREGAR / EDITAR TRÁILER O EPISODIO CON VERSIONES -->
+        <div class="admin-box">
+          <h3>
+            <span id="epFormTitle">Publicar Tráiler o Episodio</span>
+            <button type="button" id="cancelEpEditBtn" class="btn btn-secondary" style="display:none; padding:4px 8px; font-size:11px;" onclick="resetEpisodeForm()">Cancelar</button>
+          </h3>
+          <input type="hidden" id="editEpisodeId" value="" />
+          <label>Selecciona la Serie</label>
+          <select id="epSeriesSelect" class="admin-select" onchange="updateEpisodeSeasonDropdown()">
+            <option value="">-- Elige una serie --</option>
+          </select>
+          <label>Tipo de Contenido</label>
+          <select id="epKind" class="admin-select" onchange="toggleSeasonFieldForEp()">
+            <option value="trailer">Tráiler / Avance (Sección arriba)</option>
+            <option value="episode">Episodio de Temporada</option>
+          </select>
+          <div id="epSeasonWrapper" style="display:none;">
+            <label>Temporada</label>
+            <select id="epSeasonSelect" class="admin-select">
+              <option value="Temporada 1">Temporada 1</option>
+            </select>
+          </div>
+          <label>Código / Número</label>
+          <input type="text" id="epNumber" class="admin-input" placeholder="Ej. AVANCE 1 o T1:E1" />
+          <label>Título</label>
+          <input type="text" id="epTitle" class="admin-input" placeholder="Ej. Avance Oficial Episodio 1" />
+          <label>Clasificación específica</label>
           <select id="epRating" class="admin-select">
             <option value="TV-G">TV-G</option>
             <option value="TV-PG">TV-PG</option>
             <option value="TV-14">TV-14 (Intenso)</option>
           </select>
-          <label>¿Qué tiene este episodio? (Opcional)</label>
-          <input type="text" id="epRatingDetails" class="admin-input" placeholder="Ej. Comedia familiar / Acción y un poco de sangre" />
-          <label>Descripción / Créditos del Episodio</label>
+          <label>Descripción / Créditos</label>
           <input type="text" id="epDesc" class="admin-input" placeholder="Música por MagneticHoneybee43..." />
-          <label>Archivo MP4 (ruta en tu web ej. videos/lfda-ep1.mp4 o URL)</label>
-          <input type="text" id="epMp4Url" class="admin-input" placeholder="videos/lfda-ep1.mp4" />
-          <button class="btn btn-premiere" onclick="addEpisodeToSeries()">Publicar Episodio</button>
+
+          <!-- VERSIONES (GRATIS PÚBLICA Y PAGADA FIRMADA) -->
+          <div class="version-builder-row">
+            <label style="color:var(--accent);">Versión 1: Edición Gratis Pública (MP4 Global)</label>
+            <input type="text" id="epMp4Public" class="admin-input" placeholder="videos/lfda-avance.mp4" />
+          </div>
+
+          <div class="version-builder-row">
+            <label style="color:var(--premiere-gold);">Versión 2: Edición Pagada Firmada (Opcional)</label>
+            <input type="text" id="epMp4Signed" class="admin-input" placeholder="videos/lfda-avance-firmada.mp4 (dejar vacío si no hay)" />
+            <input type="text" id="epSignedPin" class="admin-input" placeholder="PIN/Clave opcional (ej. 1234 — vacío = libre)" />
+          </div>
+
+          <button class="btn btn-premiere" id="saveEpisodeBtn" onclick="saveEpisodeOrTrailer()">Publicar en la Serie</button>
         </div>
       </div>
 
@@ -1025,7 +1152,7 @@
           <input type="text" id="adminLiveTitle" class="admin-input" value="PREMIERE EN VIVO: La Familia De Alan - Ep 1" />
           <label>Subtítulo</label>
           <input type="text" id="adminLiveSub" class="admin-input" value="Estreno especial por TVLed • TV-G" />
-          <label>Probar MP4 local rápido desde tu PC (D: / V:)</label>
+          <label>Probar MP4 local rápido desde tu PC (D:\TVLed Website\videos)</label>
           <input type="file" id="adminMp4Input" accept="video/mp4,video/*" class="admin-input" />
           <button class="btn btn-secondary" onclick="loadAdminLocalMp4()">Reproducir MP4 Local</button>
           <button class="btn btn-premiere" onclick="publishLiveStatus(true)">Activar Banner Premiere En Vivo</button>
@@ -1075,7 +1202,16 @@
             <h1 id="currentTitle">Señal En Vivo — Bloque Familiar TVLed</h1>
             <p id="currentSubtitle">Noticias TVLed • Cortes Comerciales • La Familia De Alan</p>
           </div>
-          <button class="btn" onclick="switchToLive()">Señal En Vivo</button>
+          <div class="player-controls-right">
+            <!-- Selector Global vs Local -->
+            <div class="mode-pill-group" title="Elige reproducción Global (GitHub/Web) o Local (archivo en tu PC)">
+              <button type="button" id="btnModeGlobal" class="mode-pill-btn active" onclick="setPlaybackMode('global')">Global</button>
+              <button type="button" id="btnModeLocal" class="mode-pill-btn" onclick="setPlaybackMode('local')">Local (PC)</button>
+            </div>
+            <input type="file" id="quickLocalPicker" accept="video/mp4,video/*" style="display:none;" onchange="handleQuickLocalFile(event)" />
+            <button type="button" id="pickLocalFileBtn" class="btn btn-secondary" style="display:none; padding:7px 12px;" onclick="document.getElementById('quickLocalPicker').click()">Elegir MP4...</button>
+            <button class="btn" onclick="switchToLive()">Señal En Vivo</button>
+          </div>
         </div>
       </div>
 
@@ -1099,7 +1235,7 @@
           <div class="schedule-item" onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
             <div class="schedule-time">BLOQUE 3 • ESTELAR</div>
             <div class="schedule-title">La Familia De Alan</div>
-            <div class="schedule-desc">Explora los episodios abajo (también en StreamKids).</div>
+            <div class="schedule-desc">Explora avances, temporadas y ediciones abajo.</div>
           </div>
         </div>
       </aside>
@@ -1108,25 +1244,19 @@
     <!-- Catálogo de Series (Estilo Netflix) -->
     <section id="series">
       <h2 class="section-title">Series Originales TVLed</h2>
-      <div class="netflix-grid" id="seriesGrid">
-        <!-- Se llena automáticamente desde Firestore + ejemplo inicial -->
-      </div>
+      <div class="netflix-grid" id="seriesGrid"></div>
     </section>
 
     <!-- Catálogo de Programas -->
     <section id="programas">
       <h2 class="section-title">Programas y Especiales</h2>
-      <div class="netflix-grid" id="programsGrid">
-        <!-- Se llena automáticamente desde Firestore -->
-      </div>
+      <div class="netflix-grid" id="programsGrid"></div>
     </section>
 
     <!-- Noticias Diarias -->
     <section id="noticias">
       <h2 class="section-title">Noticias Diarias TVLed</h2>
-      <div class="cards-grid" id="newsGrid">
-        <!-- Se llena automáticamente desde Firestore -->
-      </div>
+      <div class="cards-grid" id="newsGrid"></div>
     </section>
 
     <!-- Blog y Avisos -->
@@ -1136,7 +1266,7 @@
         <article class="post-card">
           <span class="post-cat">Canal</span>
           <h4>¡Bienvenidos a la nueva señal digital de TVLed!</h4>
-          <p>Disfruta nuestras series con episodios completos, programas periódicos y noticias diarias.</p>
+          <p>Disfruta nuestras series con temporadas, avances y ediciones especiales.</p>
           <span class="post-date">TVLed Broadcasting Station</span>
         </article>
       </div>
@@ -1156,6 +1286,18 @@
           <p id="modalDesc" style="font-size:13px; color:#cbd5e1;">Descripción</p>
         </div>
       </div>
+
+      <!-- Barra de Temporadas y Reproducción Global/Local dentro del Modal -->
+      <div class="modal-toolbar" id="modalToolbar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <label for="modalSeasonSelector" style="font-size:13px; font-weight:700; color:var(--accent);">Temporada:</label>
+          <select id="modalSeasonSelector" class="version-select" onchange="renderModalContent()"></select>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px; font-size:12px; color:var(--text-muted);">
+          <span>Modo actual: <strong id="modalModeLabel" style="color:#fff;">Global (Web)</strong></span>
+        </div>
+      </div>
+
       <div class="modal-episodes" id="modalEpisodesList"></div>
     </div>
   </div>
@@ -1164,7 +1306,7 @@
     TVLed Broadcasting Station • Señal Familiar HD • Contenido disponible también en StreamKids
   </footer>
 
-  <!-- FIREBASE SDK (Autenticación + Cloud Firestore) -->
+  <!-- FIREBASE SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
@@ -1185,14 +1327,13 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let isAdminUser = false;
-    let allSeries = [];
-    let allPrograms = [];
+    window.isAdminUser = false;
+    window.allSeries = [];
+    window.allPrograms = [];
+    window.currentModalSerie = null;
 
-    // Fecha de hoy por defecto en Noticias
     document.getElementById("newsDate").valueAsDate = new Date();
 
-    // Auth UI
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
     const adminPanel = document.getElementById("adminPanel");
@@ -1213,12 +1354,12 @@
       if (user) {
         loginBtn.style.display = "none";
         logoutBtn.style.display = "inline-block";
-        isAdminUser = !!(user.email && user.email.toLowerCase() === ADMIN_EMAIL);
-        adminPanel.style.display = isAdminUser ? "block" : "none";
+        window.isAdminUser = !!(user.email && user.email.toLowerCase() === ADMIN_EMAIL);
+        adminPanel.style.display = window.isAdminUser ? "block" : "none";
       } else {
         loginBtn.style.display = "inline-block";
         logoutBtn.style.display = "none";
-        isAdminUser = false;
+        window.isAdminUser = false;
         adminPanel.style.display = "none";
       }
       renderSeriesCatalog();
@@ -1233,9 +1374,10 @@
       return true;
     }
 
-    // 1. CREAR SERIE (NETFLIX MODE)
-    window.createSeries = async () => {
+    // 1. CREAR O EDITAR SERIE
+    window.saveSeries = async () => {
       if (!verifyAdmin()) return;
+      const editId = document.getElementById("editSeriesId").value;
       const title = document.getElementById("seriesTitle").value.trim();
       const logoUrl = document.getElementById("seriesLogo").value.trim();
       const posterUrl = document.getElementById("seriesPoster").value.trim();
@@ -1245,81 +1387,262 @@
 
       if (!title) return alert("Ponle un título a la serie.");
 
-      await addDoc(collection(db, "tvled_series"), {
-        title,
-        logoUrl,
-        posterUrl,
-        rating,
-        ratingDetails: ratingDetails || "Contenido familiar",
-        description,
-        episodes: [],
-        createdAt: serverTimestamp()
-      });
+      if (editId) {
+        await updateDoc(doc(db, "tvled_series", editId), {
+          title,
+          logoUrl,
+          posterUrl,
+          rating,
+          ratingDetails: ratingDetails || "Contenido familiar",
+          description
+        });
+        alert("¡Serie actualizada!");
+      } else {
+        await addDoc(collection(db, "tvled_series"), {
+          title,
+          logoUrl,
+          posterUrl,
+          rating,
+          ratingDetails: ratingDetails || "Contenido familiar",
+          description,
+          seasons: ["Temporada 1"],
+          episodes: [],
+          createdAt: serverTimestamp()
+        });
+        alert("¡Serie creada! Ahora puedes agregar temporadas, tráilers o episodios.");
+      }
+      resetSeriesForm();
+    };
 
+    window.startEditSeries = (seriesId) => {
+      const s = window.allSeries.find(x => x.id === seriesId);
+      if (!s) return;
+      document.getElementById("editSeriesId").value = s.id;
+      document.getElementById("seriesTitle").value = s.title || "";
+      document.getElementById("seriesLogo").value = s.logoUrl || "";
+      document.getElementById("seriesPoster").value = s.posterUrl || "";
+      document.getElementById("seriesRating").value = s.rating || "TV-G";
+      document.getElementById("seriesRatingDetails").value = s.ratingDetails || "";
+      document.getElementById("seriesDesc").value = s.description || "";
+      document.getElementById("seriesFormTitle").textContent = "Editando Serie: " + s.title;
+      document.getElementById("saveSeriesBtn").textContent = "Guardar Cambios";
+      document.getElementById("cancelSeriesEditBtn").style.display = "inline-block";
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.resetSeriesForm = () => {
+      document.getElementById("editSeriesId").value = "";
       document.getElementById("seriesTitle").value = "";
       document.getElementById("seriesLogo").value = "";
       document.getElementById("seriesPoster").value = "";
       document.getElementById("seriesRatingDetails").value = "";
       document.getElementById("seriesDesc").value = "";
-      alert("¡Serie creada! Ahora puedes agregarle sus episodios.");
+      document.getElementById("seriesFormTitle").textContent = "Crear Nueva Serie";
+      document.getElementById("saveSeriesBtn").textContent = "Guardar Serie en TVLed";
+      document.getElementById("cancelSeriesEditBtn").style.display = "none";
     };
 
-    // AGREGAR EPISODIO A SERIE
-    window.addEpisodeToSeries = async () => {
+    // CREAR Y BORRAR TEMPORADAS
+    window.createSeasonForSeries = async () => {
+      if (!verifyAdmin()) return;
+      const seriesId = document.getElementById("seasonSeriesSelect").value;
+      const seasonName = document.getElementById("newSeasonName").value.trim();
+      if (!seriesId || !seasonName) return alert("Elige una serie y escribe el nombre de la temporada.");
+
+      const s = window.allSeries.find(x => x.id === seriesId);
+      const currentSeasons = s?.seasons && s.seasons.length > 0 ? [...s.seasons] : ["Temporada 1"];
+      if (!currentSeasons.includes(seasonName)) {
+        currentSeasons.push(seasonName);
+        await updateDoc(doc(db, "tvled_series", seriesId), { seasons: currentSeasons });
+      }
+      document.getElementById("newSeasonName").value = "";
+      alert(`¡"${seasonName}" agregada!`);
+    };
+
+    window.deleteSeasonFromSeries = async (seriesId, seasonName) => {
+      if (!verifyAdmin()) return;
+      const s = window.allSeries.find(x => x.id === seriesId);
+      if (!s) return;
+      if (!confirm(`¿Quitar "${seasonName}" de la lista de temporadas?`)) return;
+      const updated = (s.seasons || []).filter(item => item !== seasonName);
+      await updateDoc(doc(db, "tvled_series", seriesId), { seasons: updated.length ? updated : ["Temporada 1"] });
+    };
+
+    window.renderAdminSeasonsList = () => {
+      const seriesId = document.getElementById("seasonSeriesSelect").value;
+      const container = document.getElementById("adminSeasonsList");
+      container.innerHTML = "";
+      const s = window.allSeries.find(x => x.id === seriesId);
+      if (!s) return;
+      const seasons = s.seasons && s.seasons.length > 0 ? s.seasons : ["Temporada 1"];
+      seasons.forEach(sn => {
+        const div = document.createElement("div");
+        div.style.cssText = "display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,0.05); padding:6px 10px; border-radius:6px; font-size:12px;";
+        div.innerHTML = `<span>${sn}</span><button class="btn btn-danger" onclick="deleteSeasonFromSeries('${seriesId}', '${sn}')">Quitar</button>`;
+        container.appendChild(div);
+      });
+    };
+
+    // PUBLICAR O EDITAR TRÁILER / EPISODIO CON VERSIONES
+    window.saveEpisodeOrTrailer = async () => {
       if (!verifyAdmin()) return;
       const seriesId = document.getElementById("epSeriesSelect").value;
-      const number = document.getElementById("epNumber").value.trim() || "T1:E1";
+      const editEpId = document.getElementById("editEpisodeId").value;
+      const kind = document.getElementById("epKind").value; // "trailer" o "episode"
+      const season = kind === "trailer" ? "Tráilers y Avances" : (document.getElementById("epSeasonSelect").value || "Temporada 1");
+      const number = document.getElementById("epNumber").value.trim() || (kind === "trailer" ? "AVANCE" : "T1:E1");
       const title = document.getElementById("epTitle").value.trim();
       const rating = document.getElementById("epRating").value;
-      const ratingDetails = document.getElementById("epRatingDetails").value.trim();
       const desc = document.getElementById("epDesc").value.trim();
-      const mp4Url = document.getElementById("epMp4Url").value.trim();
+      const mp4Public = document.getElementById("epMp4Public").value.trim();
+      const mp4Signed = document.getElementById("epMp4Signed").value.trim();
+      const signedPin = document.getElementById("epSignedPin").value.trim();
 
-      if (!seriesId || !title || !mp4Url) {
-        return alert("Elige una serie, escribe el título del episodio y pon la ruta/URL del MP4.");
+      if (!seriesId || !title || (!mp4Public && !mp4Signed)) {
+        return alert("Elige la serie, pon un título y al menos el MP4 de la Edición Gratis Pública.");
       }
 
-      await updateDoc(doc(db, "tvled_series", seriesId), {
-        episodes: arrayUnion({
-          id: Date.now().toString(),
-          number,
-          title,
-          rating,
-          ratingDetails,
-          desc,
-          mp4Url
-        })
-      });
+      const versions = [];
+      if (mp4Public) {
+        versions.push({ name: "Edición Gratis Pública", mp4Url: mp4Public, isSigned: false, pin: "" });
+      }
+      if (mp4Signed) {
+        versions.push({ name: "Edición Pagada Firmada", mp4Url: mp4Signed, isSigned: true, pin: signedPin });
+      }
 
+      const s = window.allSeries.find(x => x.id === seriesId);
+      const currentEpisodes = s?.episodes ? [...s.episodes] : [];
+
+      const payload = {
+        id: editEpId || Date.now().toString(),
+        kind,
+        season,
+        number,
+        title,
+        rating,
+        desc,
+        mp4Url: mp4Public || mp4Signed,
+        versions
+      };
+
+      if (editEpId) {
+        const idx = currentEpisodes.findIndex(e => e.id === editEpId);
+        if (idx !== -1) currentEpisodes[idx] = payload;
+        else currentEpisodes.push(payload);
+        await updateDoc(doc(db, "tvled_series", seriesId), { episodes: currentEpisodes });
+        alert("¡Contenido actualizado!");
+      } else {
+        await updateDoc(doc(db, "tvled_series", seriesId), {
+          episodes: arrayUnion(payload)
+        });
+        alert(kind === "trailer" ? "¡Tráiler / Avance publicado!" : "¡Episodio publicado!");
+      }
+
+      resetEpisodeForm();
+    };
+
+    window.startEditEpisode = (seriesId, epId) => {
+      const s = window.allSeries.find(x => x.id === seriesId);
+      if (!s) return;
+      const ep = (s.episodes || []).find(e => e.id === epId);
+      if (!ep) return;
+
+      closeModal();
+      document.getElementById("epSeriesSelect").value = seriesId;
+      updateEpisodeSeasonDropdown();
+      document.getElementById("editEpisodeId").value = ep.id;
+      document.getElementById("epKind").value = ep.kind || "episode";
+      toggleSeasonFieldForEp();
+      if (ep.season) document.getElementById("epSeasonSelect").value = ep.season;
+      document.getElementById("epNumber").value = ep.number || "";
+      document.getElementById("epTitle").value = ep.title || "";
+      document.getElementById("epRating").value = ep.rating || "TV-G";
+      document.getElementById("epDesc").value = ep.desc || "";
+
+      const pubVer = (ep.versions || []).find(v => !v.isSigned);
+      const sigVer = (ep.versions || []).find(v => v.isSigned);
+      document.getElementById("epMp4Public").value = pubVer ? pubVer.mp4Url : (ep.mp4Url || "");
+      document.getElementById("epMp4Signed").value = sigVer ? sigVer.mp4Url : "";
+      document.getElementById("epSignedPin").value = sigVer ? (sigVer.pin || "") : "";
+
+      document.getElementById("epFormTitle").textContent = "Editando: " + ep.title;
+      document.getElementById("saveEpisodeBtn").textContent = "Guardar Cambios";
+      document.getElementById("cancelEpEditBtn").style.display = "inline-block";
+      adminPanel.scrollIntoView({ behavior: "smooth" });
+    };
+
+    window.deleteEpisodeItem = async (seriesId, epId) => {
+      if (!verifyAdmin()) return;
+      const s = window.allSeries.find(x => x.id === seriesId);
+      if (!s) return;
+      if (!confirm("¿Eliminar este avance o episodio?")) return;
+      const updated = (s.episodes || []).filter(e => e.id !== epId);
+      await updateDoc(doc(db, "tvled_series", seriesId), { episodes: updated });
+      if (window.currentModalSerie && window.currentModalSerie.id === seriesId) {
+        window.currentModalSerie.episodes = updated;
+        renderModalContent();
+      }
+    };
+
+    window.resetEpisodeForm = () => {
+      document.getElementById("editEpisodeId").value = "";
+      document.getElementById("epNumber").value = "";
       document.getElementById("epTitle").value = "";
       document.getElementById("epDesc").value = "";
-      document.getElementById("epMp4Url").value = "";
-      alert("¡Episodio agregado a la serie!");
+      document.getElementById("epMp4Public").value = "";
+      document.getElementById("epMp4Signed").value = "";
+      document.getElementById("epSignedPin").value = "";
+      document.getElementById("epFormTitle").textContent = "Publicar Tráiler o Episodio";
+      document.getElementById("saveEpisodeBtn").textContent = "Publicar en la Serie";
+      document.getElementById("cancelEpEditBtn").style.display = "none";
     };
 
     // ESCUCHAR SERIES EN TIEMPO REAL
     onSnapshot(query(collection(db, "tvled_series"), orderBy("createdAt", "desc")), (snap) => {
-      allSeries = [];
-      const select = document.getElementById("epSeriesSelect");
-      select.innerHTML = '<option value="">-- Selecciona una serie --</option>';
+      window.allSeries = [];
+      const epSelect = document.getElementById("epSeriesSelect");
+      const seasonSelect = document.getElementById("seasonSeriesSelect");
+      const prevEpVal = epSelect.value;
+      const prevSeasonVal = seasonSelect.value;
+
+      epSelect.innerHTML = '<option value="">-- Selecciona una serie --</option>';
+      seasonSelect.innerHTML = '<option value="">-- Selecciona una serie --</option>';
 
       snap.forEach((d) => {
         const item = { id: d.id, ...d.data() };
-        allSeries.push(item);
-        const opt = document.createElement("option");
-        opt.value = d.id;
-        opt.textContent = item.title;
-        select.appendChild(opt);
+        window.allSeries.push(item);
+
+        const opt1 = document.createElement("option");
+        opt1.value = d.id;
+        opt1.textContent = item.title;
+        epSelect.appendChild(opt1);
+
+        const opt2 = document.createElement("option");
+        opt2.value = d.id;
+        opt2.textContent = item.title;
+        seasonSelect.appendChild(opt2);
       });
+
+      if (prevEpVal) epSelect.value = prevEpVal;
+      if (prevSeasonVal) seasonSelect.value = prevSeasonVal;
+      updateEpisodeSeasonDropdown();
+      renderAdminSeasonsList();
       renderSeriesCatalog();
+
+      if (window.currentModalSerie) {
+        const refreshed = window.allSeries.find(x => x.id === window.currentModalSerie.id);
+        if (refreshed) {
+          window.currentModalSerie = refreshed;
+          renderModalContent();
+        }
+      }
     });
 
     function renderSeriesCatalog() {
       const grid = document.getElementById("seriesGrid");
       grid.innerHTML = "";
 
-      // Tarjeta base de La Familia De Alan si aún no la creas en Firestore
-      const listToShow = allSeries.length > 0 ? allSeries : [{
+      const listToShow = window.allSeries.length > 0 ? window.allSeries : [{
         id: "demo_lfda",
         title: "La Familia De Alan",
         logoUrl: "",
@@ -1327,14 +1650,21 @@
         rating: "TV-G",
         ratingDetails: "Comedia familiar • Música por MagneticHoneybee43",
         description: "Alan, Isela, Tía Gloria, Güelita Juana, Tía Yeny y Nayla viven aventuras cotidianas llenas de risa y sorpresas.",
+        seasons: ["Temporada 1"],
         episodes: [
           {
+            id: "demo_ep1",
+            kind: "episode",
+            season: "Temporada 1",
             number: "T1:E1",
             title: "Almuerzo con Familia",
             rating: "TV-G",
-            ratingDetails: "Comedia familiar",
             desc: "Alan se despierta tarde para ir a comer a casa de su Tía Gloria y termina perdido.",
-            mp4Url: ""
+            mp4Url: "",
+            versions: [
+              { name: "Edición Gratis Pública", mp4Url: "", isSigned: false, pin: "" },
+              { name: "Edición Pagada Firmada", mp4Url: "", isSigned: true, pin: "" }
+            ]
           }
         ]
       }];
@@ -1346,6 +1676,13 @@
         const logoHtml = serie.logoUrl
           ? `<img src="${serie.logoUrl}" class="poster-logo-img" alt="${serie.title}">`
           : `<div class="poster-title-fallback">${serie.title}</div>`;
+
+        const adminBtns = window.isAdminUser && serie.id !== "demo_lfda"
+          ? `<div style="display:flex; gap:4px;">
+               <button class="btn btn-edit" onclick="event.stopPropagation(); startEditSeries('${serie.id}')">Editar</button>
+               <button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_series', '${serie.id}')">Borrar</button>
+             </div>`
+          : "";
 
         card.innerHTML = `
           <div class="poster-art" style="${bgStyle}">
@@ -1361,8 +1698,8 @@
             <p>${serie.ratingDetails || ""}</p>
             <p>${serie.description || ""}</p>
             <div class="card-meta">
-              <span>${(serie.episodes || []).length} Episodio(s) ▶</span>
-              ${isAdminUser && serie.id !== "demo_lfda" ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_series', '${serie.id}')">Borrar</button>` : ""}
+              <span>${(serie.episodes || []).length} Videos ▶</span>
+              ${adminBtns}
             </div>
           </div>
         `;
@@ -1371,7 +1708,7 @@
       });
     }
 
-    // 2. CREAR PROGRAMAS (EPISODIOS O PERIÓDICO: DÍA / SEMANA / MES / AÑO)
+    // 2. PROGRAMAS
     window.createProgram = async () => {
       if (!verifyAdmin()) return;
       const title = document.getElementById("progTitle").value.trim();
@@ -1388,7 +1725,7 @@
         title,
         logoUrl,
         posterUrl,
-        mode, // "episodios" o "periodico"
+        mode,
         frequency: mode === "periodico" ? frequency : "Por Episodios",
         singleMp4,
         description,
@@ -1413,7 +1750,7 @@
 
       if (!progId || !mp4Url) return alert("Selecciona el programa y pon el MP4.");
 
-      const prog = allPrograms.find(p => p.id === progId);
+      const prog = window.allPrograms.find(p => p.id === progId);
       if (prog && prog.mode === "periodico") {
         await updateDoc(doc(db, "tvled_programs", progId), {
           singleMp4: mp4Url,
@@ -1424,10 +1761,11 @@
         await updateDoc(doc(db, "tvled_programs", progId), {
           episodes: arrayUnion({
             id: Date.now().toString(),
+            kind: "episode",
+            season: "Temporada 1",
             number: `Cap. ${(prog?.episodes?.length || 0) + 1}`,
             title: title || "Capítulo",
             rating: "TV-G",
-            ratingDetails: "Programa TVLed",
             desc,
             mp4Url
           })
@@ -1441,13 +1779,13 @@
     };
 
     onSnapshot(query(collection(db, "tvled_programs"), orderBy("createdAt", "desc")), (snap) => {
-      allPrograms = [];
+      window.allPrograms = [];
       const select = document.getElementById("progTargetSelect");
       select.innerHTML = '<option value="">-- Selecciona un programa --</option>';
 
       snap.forEach((d) => {
         const item = { id: d.id, ...d.data() };
-        allPrograms.push(item);
+        window.allPrograms.push(item);
         const opt = document.createElement("option");
         opt.value = d.id;
         opt.textContent = `${item.title} (${item.frequency})`;
@@ -1459,12 +1797,12 @@
     function renderProgramsCatalog() {
       const grid = document.getElementById("programsGrid");
       grid.innerHTML = "";
-      if (allPrograms.length === 0) {
+      if (window.allPrograms.length === 0) {
         grid.innerHTML = '<p style="color:var(--text-muted); font-size:13px;">Aún no hay programas extra publicados. Agrégalos desde el panel de TVLed Studio.</p>';
         return;
       }
 
-      allPrograms.forEach((prog) => {
+      window.allPrograms.forEach((prog) => {
         const card = document.createElement("article");
         card.className = "poster-card";
         const bgStyle = prog.posterUrl ? `background-image: url('${prog.posterUrl}');` : "";
@@ -1485,7 +1823,7 @@
             <p>${prog.description || ""}</p>
             <div class="card-meta">
               <span>${prog.mode === "periodico" ? "Ver Emisión Actual ▶" : `${(prog.episodes || []).length} Capítulos ▶`}</span>
-              ${isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_programs', '${prog.id}')">Borrar</button>` : ""}
+              ${window.isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_programs', '${prog.id}')">Borrar</button>` : ""}
             </div>
           </div>
         `;
@@ -1495,12 +1833,14 @@
             playVideoSource(prog.singleMp4, `${prog.title} (${prog.frequency})`, prog.description, "TV-G", prog.frequency, false);
           } else {
             openSeriesModal({
+              id: prog.id,
               title: prog.title,
               logoUrl: prog.logoUrl,
               posterUrl: prog.posterUrl,
               rating: "TV-G",
               ratingDetails: prog.frequency,
               description: prog.description,
+              seasons: ["Temporada 1"],
               episodes: prog.episodes || []
             });
           }
@@ -1575,7 +1915,7 @@
             </div>
             <div class="card-meta">
               <span>Reproducir MP4 ▶</span>
-              ${isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_daily_news', '${d.id}')">Borrar</button>` : ""}
+              ${window.isAdminUser ? `<button class="btn btn-danger" onclick="event.stopPropagation(); deleteDocItem('tvled_daily_news', '${d.id}')">Borrar</button>` : ""}
             </div>
           </div>
         `;
@@ -1669,8 +2009,11 @@
     };
   </script>
 
-  <!-- Lógica de interfaz, modal Netflix y reproductor MP4 -->
+  <!-- Lógica de interfaz, Temporadas, Versiones, Global/Local y Reproductor -->
   <script>
+    let currentPlaybackMode = "global"; // "global" o "local"
+    let pendingLocalMeta = null;
+
     function updateHeaderClock() {
       const now = new Date();
       let hours = now.getHours();
@@ -1695,7 +2038,54 @@
       document.getElementById("progPeriodicFields").style.display = mode === "periodico" ? "flex" : "none";
     }
 
+    function toggleSeasonFieldForEp() {
+      const kind = document.getElementById("epKind").value;
+      document.getElementById("epSeasonWrapper").style.display = kind === "episode" ? "block" : "none";
+    }
+
+    function updateEpisodeSeasonDropdown() {
+      const seriesId = document.getElementById("epSeriesSelect").value;
+      const seasonSel = document.getElementById("epSeasonSelect");
+      seasonSel.innerHTML = "";
+      const s = (window.allSeries || []).find(x => x.id === seriesId);
+      const seasons = s?.seasons && s.seasons.length > 0 ? s.seasons : ["Temporada 1"];
+      seasons.forEach(sn => {
+        const opt = document.createElement("option");
+        opt.value = sn;
+        opt.textContent = sn;
+        seasonSel.appendChild(opt);
+      });
+    }
+
+    // MODO GLOBAL VS LOCAL (PC)
+    function setPlaybackMode(mode) {
+      currentPlaybackMode = mode;
+      document.getElementById("btnModeGlobal").classList.toggle("active", mode === "global");
+      document.getElementById("btnModeLocal").classList.toggle("active", mode === "local");
+      document.getElementById("pickLocalFileBtn").style.display = mode === "local" ? "inline-block" : "none";
+      const modalLabel = document.getElementById("modalModeLabel");
+      if (modalLabel) {
+        modalLabel.textContent = mode === "local" ? "Local (Desde tu PC)" : "Global (GitHub / Web)";
+      }
+    }
+
+    function handleQuickLocalFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const localUrl = URL.createObjectURL(file);
+      const meta = pendingLocalMeta || {
+        title: `Archivo Local: ${file.name}`,
+        subtitle: "Reproducción Local desde PC • TVLed",
+        rating: "TV-G",
+        ratingDetails: "Local HD"
+      };
+      pendingLocalMeta = null;
+      playVideoSource(localUrl, `${meta.title} [LOCAL]`, meta.subtitle, meta.rating, meta.ratingDetails, false, true);
+    }
+
+    // MODAL DE SERIE CON TEMPORADAS, TRÁILERS Y VERSIONES
     function openSeriesModal(serie) {
+      window.currentModalSerie = serie;
       const modal = document.getElementById("detailModal");
       const hero = document.getElementById("modalHero");
       const posterImg = document.getElementById("modalPosterImg");
@@ -1703,7 +2093,7 @@
       const titleEl = document.getElementById("modalTitle");
       const badgesEl = document.getElementById("modalBadges");
       const descEl = document.getElementById("modalDesc");
-      const epList = document.getElementById("modalEpisodesList");
+      const seasonSelector = document.getElementById("modalSeasonSelector");
 
       hero.style.backgroundImage = serie.posterUrl ? `url('${serie.posterUrl}')` : "linear-gradient(135deg, #1e3a8a, #0f172a)";
 
@@ -1731,48 +2121,146 @@
       `;
       descEl.textContent = serie.description || "";
 
-      epList.innerHTML = `<h3 style="font-size:16px; color:var(--accent); margin-bottom:4px;">Episodios Disponibles</h3>`;
-      const episodes = serie.episodes || [];
+      // Llenar selector de temporadas
+      const seasons = serie.seasons && serie.seasons.length > 0 ? serie.seasons : ["Temporada 1"];
+      seasonSelector.innerHTML = "";
+      seasons.forEach(sn => {
+        const opt = document.createElement("option");
+        opt.value = sn;
+        opt.textContent = sn;
+        seasonSelector.appendChild(opt);
+      });
 
-      if (episodes.length === 0) {
-        epList.innerHTML += `<p style="font-size:13px; color:var(--text-muted);">Aún no se han agregado episodios MP4 a esta serie.</p>`;
-      } else {
-        episodes.forEach((ep) => {
-          const row = document.createElement("div");
-          row.className = "episode-row";
-          row.innerHTML = `
-            <div class="ep-num">${ep.number || "EP"}</div>
-            <div class="ep-details">
-              <h4>${ep.title} <span class="tag" style="margin-left:6px;">${ep.rating || serie.rating || "TV-G"}</span></h4>
-              <p>${ep.ratingDetails ? `<strong>[${ep.ratingDetails}]</strong> ` : ""}${ep.desc || ""}</p>
-            </div>
-            <button class="btn">▶ Ver</button>
-          `;
-          row.onclick = () => {
-            closeModal();
-            playVideoSource(
-              ep.mp4Url,
-              `${serie.title} — ${ep.number}: ${ep.title}`,
-              ep.desc || serie.description,
-              ep.rating || serie.rating || "TV-G",
-              ep.ratingDetails || serie.ratingDetails || "Público General",
-              false
-            );
-          };
-          epList.appendChild(row);
-        });
+      document.getElementById("modalModeLabel").textContent = currentPlaybackMode === "local" ? "Local (Desde tu PC)" : "Global (GitHub / Web)";
+      renderModalContent();
+      modal.style.display = "flex";
+    }
+
+    function renderModalContent() {
+      const serie = window.currentModalSerie;
+      if (!serie) return;
+      const epList = document.getElementById("modalEpisodesList");
+      const selectedSeason = document.getElementById("modalSeasonSelector").value || "Temporada 1";
+      const allItems = serie.episodes || [];
+
+      const trailers = allItems.filter(item => item.kind === "trailer");
+      const seasonEpisodes = allItems.filter(item => (item.kind || "episode") === "episode" && (item.season || "Temporada 1") === selectedSeason);
+
+      epList.innerHTML = "";
+
+      // SECCIÓN 1: TRÁILERS Y AVANCES
+      if (trailers.length > 0) {
+        const trHeader = document.createElement("h3");
+        trHeader.style.cssText = "font-size:15px; color:var(--premiere-gold); margin-bottom:2px;";
+        trHeader.textContent = "Tráilers y Avances";
+        epList.appendChild(trHeader);
+        trailers.forEach(item => epList.appendChild(buildEpisodeRow(serie, item)));
       }
 
-      modal.style.display = "flex";
+      // SECCIÓN 2: EPISODIOS DE LA TEMPORADA ELEGIDA
+      const epHeader = document.createElement("h3");
+      epHeader.style.cssText = "font-size:15px; color:var(--accent); margin-top:6px; margin-bottom:2px;";
+      epHeader.textContent = `${selectedSeason} — Episodios`;
+      epList.appendChild(epHeader);
+
+      if (seasonEpisodes.length === 0) {
+        const emptyMsg = document.createElement("p");
+        emptyMsg.style.cssText = "font-size:13px; color:var(--text-muted);";
+        emptyMsg.textContent = `Aún no hay episodios publicados en ${selectedSeason}.`;
+        epList.appendChild(emptyMsg);
+      } else {
+        seasonEpisodes.forEach(item => epList.appendChild(buildEpisodeRow(serie, item)));
+      }
+    }
+
+    function buildEpisodeRow(serie, ep) {
+      const row = document.createElement("div");
+      row.className = "episode-row";
+
+      const versions = (ep.versions && ep.versions.length > 0)
+        ? ep.versions
+        : [{ name: "Edición Gratis Pública", mp4Url: ep.mp4Url || "", isSigned: false, pin: "" }];
+
+      const verSelectId = `ver_${ep.id || Math.random().toString(36).slice(2)}`;
+      const optionsHtml = versions.map((v, i) =>
+        `<option value="${i}">${v.isSigned ? "★ " : ""}${v.name}</option>`
+      ).join("");
+
+      const adminControls = window.isAdminUser && serie.id && serie.id !== "demo_lfda"
+        ? `<button class="btn btn-edit" onclick="event.stopPropagation(); startEditEpisode('${serie.id}', '${ep.id}')">Editar</button>
+           <button class="btn btn-danger" onclick="event.stopPropagation(); deleteEpisodeItem('${serie.id}', '${ep.id}')">Borrar</button>`
+        : "";
+
+      row.innerHTML = `
+        <div class="ep-num">${ep.number || "EP"}</div>
+        <div class="ep-details">
+          <h4>${ep.title} <span class="tag" style="margin-left:6px;">${ep.rating || serie.rating || "TV-G"}</span></h4>
+          <p>${ep.desc || ""}</p>
+        </div>
+        <div class="ep-actions">
+          <select id="${verSelectId}" class="version-select" onclick="event.stopPropagation()">
+            ${optionsHtml}
+          </select>
+          <button class="btn" id="play_${verSelectId}">▶ Ver</button>
+          ${adminControls}
+        </div>
+      `;
+
+      row.querySelector(`#play_${verSelectId}`).onclick = (e) => {
+        e.stopPropagation();
+        const idx = parseInt(document.getElementById(verSelectId).value, 10) || 0;
+        const chosen = versions[idx] || versions[0];
+
+        if (chosen.isSigned && chosen.pin) {
+          const entered = prompt(`"${chosen.name}" requiere clave de acceso. Escribe el PIN:`);
+          if (entered !== chosen.pin) {
+            return alert("PIN incorrecto.");
+          }
+        }
+
+        const fullTitle = `${serie.title} — ${ep.number}: ${ep.title} (${chosen.name})`;
+        const fullSub = ep.desc || serie.description;
+
+        if (currentPlaybackMode === "local") {
+          closeModal();
+          pendingLocalMeta = {
+            title: fullTitle,
+            subtitle: fullSub,
+            rating: ep.rating || serie.rating || "TV-G",
+            ratingDetails: chosen.name
+          };
+          document.getElementById("quickLocalPicker").click();
+          return;
+        }
+
+        closeModal();
+        playVideoSource(
+          chosen.mp4Url,
+          fullTitle,
+          fullSub,
+          ep.rating || serie.rating || "TV-G",
+          chosen.name,
+          false,
+          false
+        );
+      };
+
+      return row;
     }
 
     function closeModal() {
       document.getElementById("detailModal").style.display = "none";
     }
 
-    function playVideoSource(mp4Url, title, subtitle, rating, ratingDetails, isLive) {
+    function playVideoSource(mp4Url, title, subtitle, rating, ratingDetails, isLive, isLocalBlob = false) {
       const videoEl = document.getElementById("tvPlayer");
       const placeholder = document.getElementById("stagePlaceholder");
+
+      if (currentPlaybackMode === "local" && !isLive && !isLocalBlob && !mp4Url.startsWith("blob:")) {
+        pendingLocalMeta = { title, subtitle, rating, ratingDetails };
+        document.getElementById("quickLocalPicker").click();
+        return;
+      }
 
       document.getElementById("currentTitle").textContent = title;
       document.getElementById("currentSubtitle").textContent = subtitle || "TVLed Broadcasting Station";
@@ -1785,6 +2273,10 @@
         badge.style.background = "#ef4444";
         badge.style.color = "#fff";
         badgeText.textContent = "EN VIVO • TVLED";
+      } else if (isLocalBlob) {
+        badge.style.background = "#10b981";
+        badge.style.color = "#042f2e";
+        badgeText.textContent = "LOCAL PC • TVLED";
       } else {
         badge.style.background = "#0072ff";
         badge.style.color = "#fff";
@@ -1800,7 +2292,7 @@
         videoEl.pause();
         videoEl.style.display = "none";
         placeholder.style.display = "block";
-        document.getElementById("placeholderDesc").textContent = "Este episodio aún no tiene archivo MP4 vinculado. Agrégalo desde TVLed Studio.";
+        document.getElementById("placeholderDesc").textContent = "Este video aún no tiene archivo MP4 vinculado (o cambia arriba a modo Local PC para abrirlo desde tu carpeta).";
       }
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1810,7 +2302,7 @@
       const file = document.getElementById("adminMp4Input").files[0];
       if (!file) return alert("Selecciona un MP4 de tu computadora.");
       const url = URL.createObjectURL(file);
-      playVideoSource(url, `Vista Previa: ${file.name}`, "Reproducción local desde PC • TVLed Studio", "TV-G", "Vista Previa", false);
+      playVideoSource(url, `Vista Previa: ${file.name}`, "Reproducción local desde PC • TVLed Studio", "TV-G", "Vista Previa", false, true);
     }
 
     function switchToLive() {
@@ -1820,7 +2312,8 @@
         "Noticias TVLed • Cortes Comerciales • La Familia De Alan",
         "TV-G",
         "Público General",
-        true
+        true,
+        false
       );
     }
   </script>
