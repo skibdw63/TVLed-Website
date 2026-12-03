@@ -159,6 +159,54 @@
       padding: 26px 5% 60px;
     }
 
+    /* BANNER PRÓXIMO ESTRENO Y CUENTA REGRESIVA */
+    .premiere-countdown-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 16px 22px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    .premiere-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .premiere-badge {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(0, 210, 255, 0.16);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+
+    .premiere-info h2 {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .countdown-display {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+    }
+
     /* ADMIN PANEL */
     #adminPanel {
       display: none;
@@ -276,6 +324,7 @@
       grid-template-columns: 2fr 1fr;
       gap: 24px;
       margin-bottom: 40px;
+      align-items: start;
     }
 
     @media (max-width: 900px) {
@@ -480,12 +529,18 @@
       font-size: 11px;
     }
 
-    /* Schedule Sidebar */
+    /* Columna derecha: Parrilla TV + Chat Familiar */
+    .right-sidebar-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
     .schedule-panel {
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
     }
@@ -494,7 +549,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
     }
@@ -502,15 +557,25 @@
     .schedule-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
+      max-height: 240px;
+      overflow-y: auto;
     }
 
     .schedule-item {
-      padding: 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid transparent;
       cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .schedule-item:hover {
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .schedule-item.current {
@@ -525,13 +590,83 @@
     }
 
     .schedule-title {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
     }
 
     .schedule-desc {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--text-muted);
+    }
+
+    .guia-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .guia-ok { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .guia-next { background: rgba(0, 210, 255, 0.18); color: var(--accent); }
+    .guia-premiere { background: rgba(245, 158, 11, 0.25); color: #fbbf24; }
+
+    /* Chat Familiar y Reacciones en Vivo */
+    .reactions-bar {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      justify-content: space-between;
+    }
+
+    .react-btn {
+      flex: 1;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 17px;
+      padding: 6px 0;
+      cursor: pointer;
+      transition: transform 0.12s, background 0.15s;
+    }
+
+    .react-btn:hover {
+      background: #334155;
+      transform: scale(1.06);
+    }
+
+    .chat-messages-box {
+      height: 175px;
+      overflow-y: auto;
+      background: #080b12;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-msg-item {
+      font-size: 12.5px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .chat-msg-item strong {
+      color: var(--accent);
+    }
+
+    .chat-form {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .chat-form-row {
+      display: flex;
+      gap: 6px;
     }
 
     /* Sections */
@@ -1021,6 +1156,18 @@
   </div>
 
   <main>
+    <!-- BANNER PRÓXIMO ESTRENO Y CUENTA REGRESIVA -->
+    <section class="premiere-countdown-banner">
+      <div class="premiere-info">
+        <span class="premiere-badge">PRÓXIMO ESTRENO • TVLED STUDIOS</span>
+        <h2 id="estrenoTituloDisplay">La Familia De Alan — Ep. 2: Atrapados en el Mundo Animado</h2>
+        <div class="countdown-display" id="countdownTimerDisplay">00d : 00h : 00m : 00s</div>
+      </div>
+      <button class="btn" id="btnRecordarEstreno" onclick="toggleReminder()">
+        🔔 Recordarme (<span id="contadorRecordatorios">0</span>)
+      </button>
+    </section>
+
     <!-- PANEL DE ADMINISTRADOR (SOLO VISIBLE PARA skibidiw63@gmail.com) -->
     <section id="adminPanel">
       <div class="admin-header">
@@ -1032,7 +1179,7 @@
         <button class="admin-tab active" onclick="switchAdminTab('tabSeries', this)">1. Series, Temporadas y Música (MP3)</button>
         <button class="admin-tab" onclick="switchAdminTab('tabProgramas', this)">2. Programas (Episodios o Periódico)</button>
         <button class="admin-tab" onclick="switchAdminTab('tabNoticias', this)">3. Noticias Diarias (MP4)</button>
-        <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. Transmisión Global En Vivo / Blog</button>
+        <button class="admin-tab" onclick="switchAdminTab('tabEnVivo', this)">4. En Vivo, Estrenos, Guía TV y Blog</button>
       </div>
 
       <!-- TAB 1: SERIES ESTILO NETFLIX + TEMPORADAS + VERSIONES + MÚSICA MP3 -->
@@ -1220,7 +1367,7 @@
         </div>
       </div>
 
-      <!-- TAB 4: TRANSMISIÓN GLOBAL EN VIVO Y BLOG -->
+      <!-- TAB 4: TRANSMISIÓN GLOBAL EN VIVO, ESTRENOS, GUÍA TV Y BLOG -->
       <div id="tabEnVivo" class="admin-tab-content">
         <div class="admin-box">
           <h3>Transmisión Global En Vivo (Sincronizada para todos)</h3>
@@ -1237,6 +1384,38 @@
           <label>Vista previa rápida SOLO en tu PC (Local):</label>
           <input type="file" id="adminMp4Input" accept="video/mp4,video/*" class="admin-input" />
           <button class="btn btn-secondary" onclick="loadAdminLocalMp4()">Probar MP4 Local en mi PC</button>
+        </div>
+
+        <!-- CONFIGURAR PRÓXIMO ESTRENO / CUENTA REGRESIVA -->
+        <div class="admin-box">
+          <h3>⏱️ Configurar Próximo Estreno</h3>
+          <label>Título del Estreno</label>
+          <input type="text" id="adminEstrenoTitle" class="admin-input" value="La Familia De Alan — Ep. 2: Atrapados en el Mundo Animado" />
+          <label>Fecha y Hora del Estreno</label>
+          <input type="datetime-local" id="adminEstrenoDate" class="admin-input" value="2026-12-06T18:00" />
+          <div style="display:flex; gap:8px;">
+            <button class="btn" style="flex:1;" onclick="saveEstrenoConfig()">Actualizar Cuenta Regresiva</button>
+            <button class="btn btn-danger" onclick="resetEstrenoReminders()">Reiniciar 🔔</button>
+          </div>
+        </div>
+
+        <!-- CONFIGURAR PARRILLA DE PROGRAMACIÓN (GUÍA TV) -->
+        <div class="admin-box">
+          <h3>📺 Agregar Bloque a Parrilla TV</h3>
+          <label>Hora (ej. 02:00 PM)</label>
+          <input type="text" id="adminGuiaHora" class="admin-input" placeholder="02:00 PM" />
+          <label>Programa</label>
+          <input type="text" id="adminGuiaProg" class="admin-input" placeholder="La Familia De Alan — Ep. 2" />
+          <label>Descripción corta</label>
+          <input type="text" id="adminGuiaDesc" class="admin-input" placeholder="Estreno animado en Roblox Studio" />
+          <label>Estado</label>
+          <select id="adminGuiaEstado" class="admin-select">
+            <option value="EN VIVO">EN VIVO</option>
+            <option value="PRÓXIMO">PRÓXIMO</option>
+            <option value="ESTRENO">ESTRENO</option>
+            <option value="CATÁLOGO">CATÁLOGO</option>
+          </select>
+          <button class="btn" onclick="addScheduleSlot()">+ Agregar a Guía TV</button>
         </div>
 
         <div class="admin-box">
@@ -1256,7 +1435,7 @@
       </div>
     </section>
 
-    <!-- Reproductor Principal + Guía -->
+    <!-- Reproductor Principal + Guía TV + Chat Familiar -->
     <section class="live-grid">
       <div class="player-wrapper">
         <div class="video-stage">
@@ -1294,28 +1473,68 @@
         </div>
       </div>
 
-      <!-- Guía de Horarios -->
-      <aside class="schedule-panel">
-        <div class="panel-header">
-          <h3>Programación de Hoy</h3>
-          <span style="font-size: 12px; color: var(--accent); font-weight: 700;">CANAL 1</span>
+      <!-- Barra Lateral: Parrilla TV + Chat y Reacciones en Vivo -->
+      <aside class="right-sidebar-stack">
+        <!-- Parrilla de Programación (Guía TV) -->
+        <div class="schedule-panel">
+          <div class="panel-header">
+            <h3>📺 Parrilla TV — Hoy</h3>
+            <span style="font-size: 12px; color: var(--accent); font-weight: 700;">CANAL 1</span>
+          </div>
+          <div class="schedule-list" id="scheduleListContainer">
+            <div class="schedule-item current" onclick="switchToLive()">
+              <div>
+                <div class="schedule-time">12:00 PM • SEÑAL GLOBAL</div>
+                <div class="schedule-title">La Familia De Alan — Ep. 1</div>
+                <div class="schedule-desc">Almuerzo con Familia (Disponible en catálogo)</div>
+              </div>
+              <span class="guia-badge guia-ok">CATÁLOGO</span>
+            </div>
+            <div class="schedule-item" onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
+              <div>
+                <div class="schedule-time">01:00 PM • BLOQUE ANIMADO</div>
+                <div class="schedule-title">ABAM — Episodio 2</div>
+                <div class="schedule-desc">Aventuras con Suler, Tangarine y RattaRatta</div>
+              </div>
+              <span class="guia-badge guia-next">PRÓXIMO</span>
+            </div>
+            <div class="schedule-item" onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
+              <div>
+                <div class="schedule-time">02:00 PM • ESTELAR</div>
+                <div class="schedule-title">La Familia De Alan — Ep. 2</div>
+                <div class="schedule-desc">Atrapados en el Mundo Animado</div>
+              </div>
+              <span class="guia-badge guia-premiere">ESTRENO</span>
+            </div>
+          </div>
         </div>
-        <div class="schedule-list">
-          <div class="schedule-item current" onclick="switchToLive()">
-            <div class="schedule-time">BLOQUE 1 • TRANSMISIÓN GLOBAL</div>
-            <div class="schedule-title">Señal En Vivo TVLed</div>
-            <div class="schedule-desc">Sincronizado en tiempo real para todos los espectadores.</div>
+
+        <!-- Reacciones en Vivo y Chat Familiar -->
+        <div class="schedule-panel">
+          <div class="panel-header">
+            <h3>💬 Chat y Reacciones</h3>
+            <button type="button" id="clearChatAdminBtn" class="btn btn-danger" style="display:none;" onclick="clearFamilyChat()">Limpiar</button>
           </div>
-          <div class="schedule-item" onclick="playVideoSource('', 'Corte Comercial TVLed', 'Anuncios oficiales y avances', 'TV-G', 'Público General', true)">
-            <div class="schedule-time">BLOQUE 2 • COMERCIALES</div>
-            <div class="schedule-title">Anuncios TVLed</div>
-            <div class="schedule-desc">Tanda comercial entre programas.</div>
+
+          <div class="reactions-bar">
+            <button type="button" class="react-btn" onclick="sendReaction('🔥')" title="Fuego">🔥</button>
+            <button type="button" class="react-btn" onclick="sendReaction('😂')" title="Risa">😂</button>
+            <button type="button" class="react-btn" onclick="sendReaction('👏')" title="Aplausos">👏</button>
+            <button type="button" class="react-btn" onclick="sendReaction('😮')" title="Sorpresa">😮</button>
+            <button type="button" class="react-btn" onclick="sendReaction('❤️')" title="Me encanta">❤️</button>
           </div>
-          <div class="schedule-item" onclick="document.getElementById('series').scrollIntoView({behavior:'smooth'})">
-            <div class="schedule-time">BLOQUE 3 • ESTELAR</div>
-            <div class="schedule-title">La Familia De Alan</div>
-            <div class="schedule-desc">Explora avances, temporadas y ediciones abajo.</div>
+
+          <div class="chat-messages-box" id="familyChatBox">
+            <div class="chat-msg-item" style="color:var(--text-muted);">¡Saluda o manda una reacción mientras vemos TVLed!</div>
           </div>
+
+          <form class="chat-form" onsubmit="sendFamilyMessage(event)">
+            <input type="text" id="chatAuthorInput" class="admin-input" placeholder="Tu nombre (ej. Alan, Isela, Nayla)" required />
+            <div class="chat-form-row">
+              <input type="text" id="chatMessageInput" class="admin-input" placeholder="Escribe un comentario..." required />
+              <button type="submit" class="btn" style="padding:8px 14px;">Enviar</button>
+            </div>
+          </form>
         </div>
       </aside>
     </section>
@@ -1398,7 +1617,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
     import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, onSnapshot, collection, addDoc, query, orderBy, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, getDocs, updateDoc, deleteDoc, onSnapshot, collection, addDoc, query, orderBy, limit, increment, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyBgfnrMIwUF_tVlA-q-cGa8e_lGVWwskls",
@@ -1420,8 +1639,14 @@
     window.allPrograms = [];
     window.currentModalSerie = null;
     window.latestLiveBroadcast = null;
+    window.estrenoTargetMs = new Date("2026-12-06T18:00:00").getTime();
 
     document.getElementById("newsDate").valueAsDate = new Date();
+
+    const savedChatName = localStorage.getItem("tvled_chat_name");
+    if (savedChatName) {
+      document.getElementById("chatAuthorInput").value = savedChatName;
+    }
 
     const loginBtn = document.getElementById("loginBtn");
     const logoutBtn = document.getElementById("logoutBtn");
@@ -1445,11 +1670,13 @@
         logoutBtn.style.display = "inline-block";
         window.isAdminUser = !!(user.email && user.email.toLowerCase() === ADMIN_EMAIL);
         adminPanel.style.display = window.isAdminUser ? "block" : "none";
+        document.getElementById("clearChatAdminBtn").style.display = window.isAdminUser ? "inline-block" : "none";
       } else {
         loginBtn.style.display = "inline-block";
         logoutBtn.style.display = "none";
         window.isAdminUser = false;
         adminPanel.style.display = "none";
+        document.getElementById("clearChatAdminBtn").style.display = "none";
       }
       renderSeriesCatalog();
       renderProgramsCatalog();
@@ -1463,7 +1690,187 @@
       return true;
     }
 
+    // =========================================================
+    // PRÓXIMO ESTRENO Y CUENTA REGRESIVA (FIRESTORE)
+    // =========================================================
+    const estrenoDocRef = doc(db, "tvled_estrenos", "ep2");
+
+    onSnapshot(estrenoDocRef, (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (data.titulo) {
+        document.getElementById("estrenoTituloDisplay").textContent = data.titulo;
+        document.getElementById("adminEstrenoTitle").value = data.titulo;
+      }
+      if (data.fechaEstreno) {
+        window.estrenoTargetMs = new Date(data.fechaEstreno).getTime();
+        document.getElementById("adminEstrenoDate").value = data.fechaEstreno.slice(0, 16);
+      }
+      document.getElementById("contadorRecordatorios").textContent = data.recordatorios || 0;
+    });
+
+    setInterval(() => {
+      const diff = window.estrenoTargetMs - Date.now();
+      const el = document.getElementById("countdownTimerDisplay");
+      if (!el) return;
+      if (diff <= 0) {
+        el.textContent = "¡YA DISPONIBLE EN TVLED!";
+        return;
+      }
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / (1000 * 60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      el.textContent = `${String(d).padStart(2, '0')}d : ${String(h).padStart(2, '0')}h : ${String(m).padStart(2, '0')}m : ${String(s).padStart(2, '0')}s`;
+    }, 1000);
+
+    window.toggleReminder = async () => {
+      const btn = document.getElementById("btnRecordarEstreno");
+      if (localStorage.getItem("tvled_reminded_ep2") === "1") {
+        alert("¡Ya tienes activado tu recordatorio para este estreno!");
+        return;
+      }
+      localStorage.setItem("tvled_reminded_ep2", "1");
+      btn.style.background = "linear-gradient(135deg, #059669, #10b981)";
+      await setDoc(estrenoDocRef, {
+        titulo: document.getElementById("estrenoTituloDisplay").textContent,
+        fechaEstreno: new Date(window.estrenoTargetMs).toISOString().slice(0, 16),
+        recordatorios: increment(1)
+      }, { merge: true });
+    };
+
+    window.saveEstrenoConfig = async () => {
+      if (!verifyAdmin()) return;
+      const titulo = document.getElementById("adminEstrenoTitle").value.trim();
+      const fechaEstreno = document.getElementById("adminEstrenoDate").value;
+      if (!titulo || !fechaEstreno) return alert("Escribe el título y la fecha del estreno.");
+      await setDoc(estrenoDocRef, { titulo, fechaEstreno }, { merge: true });
+      alert("¡Cuenta regresiva actualizada para todos!");
+    };
+
+    window.resetEstrenoReminders = async () => {
+      if (!verifyAdmin()) return;
+      await setDoc(estrenoDocRef, { recordatorios: 0 }, { merge: true });
+      localStorage.removeItem("tvled_reminded_ep2");
+      alert("Contador de recordatorios reiniciado a 0.");
+    };
+
+    // =========================================================
+    // PARRILLA DE PROGRAMACIÓN / GUÍA TV (FIRESTORE)
+    // =========================================================
+    window.addScheduleSlot = async () => {
+      if (!verifyAdmin()) return;
+      const hora = document.getElementById("adminGuiaHora").value.trim();
+      const programa = document.getElementById("adminGuiaProg").value.trim();
+      const desc = document.getElementById("adminGuiaDesc").value.trim();
+      const estado = document.getElementById("adminGuiaEstado").value;
+      if (!hora || !programa) return alert("Pon la hora y el nombre del programa.");
+
+      await addDoc(collection(db, "tvled_programacion"), {
+        hora,
+        programa,
+        desc,
+        estado,
+        createdAt: serverTimestamp()
+      });
+
+      document.getElementById("adminGuiaHora").value = "";
+      document.getElementById("adminGuiaProg").value = "";
+      document.getElementById("adminGuiaDesc").value = "";
+      alert("¡Bloque agregado a la Parrilla TV!");
+    };
+
+    onSnapshot(query(collection(db, "tvled_programacion"), orderBy("createdAt", "asc")), (snap) => {
+      if (snap.empty) return;
+      const container = document.getElementById("scheduleListContainer");
+      container.innerHTML = "";
+      snap.forEach((d) => {
+        const item = d.data();
+        const badgeClass = item.estado === "ESTRENO" ? "guia-premiere" : item.estado === "EN VIVO" ? "guia-premiere" : item.estado === "PRÓXIMO" ? "guia-next" : "guia-ok";
+        const row = document.createElement("div");
+        row.className = "schedule-item" + (item.estado === "EN VIVO" ? " current" : "");
+        row.innerHTML = `
+          <div>
+            <div class="schedule-time">${item.hora}</div>
+            <div class="schedule-title">${item.programa}</div>
+            <div class="schedule-desc">${item.desc || ""}</div>
+          </div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span class="guia-badge ${badgeClass}">${item.estado}</span>
+            ${window.isAdminUser ? `<button class="btn btn-danger" style="padding:2px 6px;" onclick="event.stopPropagation(); deleteDocItem('tvled_programacion', '${d.id}')">✕</button>` : ""}
+          </div>
+        `;
+        row.onclick = () => {
+          if (item.estado === "EN VIVO") switchToLive();
+          else document.getElementById("series").scrollIntoView({ behavior: "smooth" });
+        };
+        container.appendChild(row);
+      });
+    });
+
+    // =========================================================
+    // CHAT FAMILIAR Y REACCIONES EN VIVO (FIRESTORE)
+    // =========================================================
+    const chatColRef = collection(db, "tvled_chat");
+
+    onSnapshot(query(chatColRef, orderBy("timestamp", "asc"), limit(45)), (snap) => {
+      const box = document.getElementById("familyChatBox");
+      if (snap.empty) {
+        box.innerHTML = '<div class="chat-msg-item" style="color:var(--text-muted);">¡Saluda o manda una reacción mientras vemos TVLed!</div>';
+        return;
+      }
+      box.innerHTML = "";
+      snap.forEach((d) => {
+        const msg = d.data();
+        const div = document.createElement("div");
+        div.className = "chat-msg-item";
+        const safeAuthor = (msg.autor || "Familia").replace(/</g, "&lt;");
+        const safeText = (msg.mensaje || "").replace(/</g, "&lt;");
+        div.innerHTML = `<strong>${safeAuthor}:</strong> ${safeText}`;
+        box.appendChild(div);
+      });
+      box.scrollTop = box.scrollHeight;
+    });
+
+    window.sendFamilyMessage = async (e) => {
+      e.preventDefault();
+      const autorInput = document.getElementById("chatAuthorInput");
+      const msgInput = document.getElementById("chatMessageInput");
+      const autor = autorInput.value.trim();
+      const mensaje = msgInput.value.trim();
+      if (!autor || !mensaje) return;
+
+      localStorage.setItem("tvled_chat_name", autor);
+      msgInput.value = "";
+      await addDoc(chatColRef, {
+        autor,
+        mensaje,
+        timestamp: serverTimestamp()
+      });
+    };
+
+    window.sendReaction = async (emoji) => {
+      const autorInput = document.getElementById("chatAuthorInput");
+      const autor = autorInput.value.trim() || localStorage.getItem("tvled_chat_name") || "Familia";
+      await addDoc(chatColRef, {
+        autor,
+        mensaje: `reaccionó ${emoji}`,
+        timestamp: serverTimestamp()
+      });
+    };
+
+    window.clearFamilyChat = async () => {
+      if (!verifyAdmin()) return;
+      if (!confirm("¿Borrar todos los mensajes del chat familiar?")) return;
+      const snap = await getDocs(chatColRef);
+      const deletes = [];
+      snap.forEach((d) => deletes.push(deleteDoc(doc(db, "tvled_chat", d.id))));
+      await Promise.all(deletes);
+    };
+
+    // =========================================================
     // 1. CREAR O EDITAR SERIE
+    // =========================================================
     window.saveSeries = async () => {
       if (!verifyAdmin()) return;
       const editId = document.getElementById("editSeriesId").value;
@@ -1519,7 +1926,6 @@
       document.getElementById("saveSeriesBtn").textContent = "Guardar Cambios";
       document.getElementById("cancelSeriesEditBtn").style.display = "inline-block";
 
-      // También preseleccionar la serie en el editor de música
       document.getElementById("musicSeriesSelect").value = s.id;
       loadSeriesMusicFields();
 
