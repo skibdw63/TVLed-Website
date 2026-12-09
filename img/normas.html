@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TVLed Studios | Normas y Guía para Publicar una Serie</title>
+  <style>
+    :root {
+      --bg-main: #080b12;
+      --bg-card: #111827;
+      --bg-card-alt: #0f172a;
+      --accent: #00d2ff;
+      --accent-dark: #0072ff;
+      --streamkids-green: #10b981;
+      --warning-gold: #f59e0b;
+      --danger-red: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(8, 11, 18, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      color: #fff;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .badge-studios {
+      font-size: 11px;
+      font-weight: 800;
+      background: rgba(0, 210, 255, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 255, 0.4);
+      padding: 3px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.5px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, rgba(0, 210, 255, 0.16), transparent 55%),
+                  linear-gradient(180deg, #0f172a 0%, #080b12 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 5% 44px;
+      text-align: center;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--streamkids-green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      letter-spacing: 0.6px;
+    }
+
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 38px);
+      font-weight: 900;
+      max-width: 780px;
+      margin: 0 auto 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 15px;
+    }
+
+    main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 5% 64px;
+    }
+
+    .section-block {
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 4px;
+    }
+
+    .section-intro {
+      font-size: 14.5px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+      background: rgba(0, 210, 255, 0.06);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Grid de Normas */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .rule-card h3 {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rule-card p, .rule-card li {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .rule-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-card strong {
+      color: #fff;
+    }
+
+    /* Etiquetas de estado para Contenido Para Publicar */
+    .status-badge {
+      display: inline-block;
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 3px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .st-fanmade {
+      background: rgba(0, 210, 255, 0.16);
+      color: var(--accent);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+    }
+
+    .st-ai-hold {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .st-hybrid {
+      background: rgba(59, 130, 246, 0.2);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+    }
+
+    .st-approved {
+      background: rgba(16, 185, 129, 0.2);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .code-tag {
+      display: inline-block;
+      background: #080b12;
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      color: var(--accent);
+      font-family: monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      margin-top: 4px;
+    }
+
+    /* Tabla de Clasificaciones y Archivos */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 13.5px;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .rating-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .r-tvg { background: rgba(16, 185, 129, 0.2); color: #34d399; }
+    .r-tvpg { background: rgba(0, 210, 255, 0.2); color: var(--accent); }
+    .r-tv14 { background: rgba(245, 158, 11, 0.22); color: #fbbf24; }
+
+    /* Formulario de Solicitud */
+    .apply-box {
+      background: linear-gradient(145deg, #111827, #0f172a);
+      border: 1px solid rgba(0, 210, 255, 0.35);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      background: #1e293b;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #fff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13.5px;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 6px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+      color: #080b12;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      margin-top: 12px;
+      transition: transform 0.15s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--streamkids-green);
+      display: none;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 24px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="logo">TV<span>LED</span></div>
+      <span class="badge-studios">NORMAS PARA CREADORES</span>
+    </div>
+    <nav>
+      <a href="#reglas">Reglas Generales</a>
+      <a href="#contenido-publicar">Contenido Para Publicar</a>
+      <a href="#clasificaciones">Clasificaciones</a>
+      <a href="#archivos">Requisitos Técnicos</a>
+      <a href="#postular">Enviar Serie</a>
+      <a href="index.html" class="btn-back">← Volver a TVLed</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <span class="hero-pill">TVLED STUDIOS • STREAMKIDS</span>
+    <h1>Normas y Requisitos para Publicar una Serie en TVLed</h1>
+    <p>Conoce las reglas editoriales, clasificaciones por edad y formatos técnicos necesarios para estrenar tu serie animada o programa en nuestra señal familiar HD.</p>
+  </section>
+
+  <main>
+    <!-- 1. NORMAS GENERALES -->
+    <section id="reglas" class="section-block">
+      <h2 class="section-title">1. Normas Generales de Contenido</h2>
+      <div class="rules-grid">
+        <div class="rule-card">
+          <h3>👨‍👩‍👧‍👦 Enfoque Familiar Moderno</h3>
+          <p>TVLed es un canal moderno pensado para verse en familia. Se aceptan series animadas (Roblox Studio, Scratch, 2D/3D), comedia cotidiana, aventuras y misterio ligero.</p>
+          <ul>
+            <li><strong>Prohibido:</strong> Lenguaje vulgar, violencia gráfica, contenido +18 o acoso hacia personas reales.</li>
+            <li><strong>Apto para StreamKids:</strong> Las series clasificadas como <strong>TV-G</strong> se transmiten también en el bloque <strong>StreamKids</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>🎬 Canon Oficial vs. Fanmade</h3>
+          <p>Respetamos la autoría original de cada proyecto dentro del catálogo de TVLed Studios.</p>
+          <ul>
+            <li><strong>Series Canon:</strong> Producciones oficiales aprobadas por el estudio (ej. <em>La Familia De Alan</em>, <em>ABAM</em>).</li>
+            <li><strong>Proyectos Fanmade:</strong> Si haces una serie inspirada en otra (por ejemplo, estilo <em>ABAMFan</em>), debe llevar la etiqueta <strong>"Fanmade / No Canon"</strong> en su descripción y portada.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>🎵 Derechos y Música Original</h3>
+          <p>Toda serie debe acreditar a los creadores de su banda sonora y efectos de sonido.</p>
+          <ul>
+            <li>Se recomienda usar música original (como temas compuestos en FL Studio o pistas sin copyright) y colocar el crédito visible en la descripción del episodio.</li>
+            <li>No se publican episodios con pistas bloqueadas por derechos de autor externos.</li>
+          </ul>
+        </div>
+
+        <div class="rule-card">
+          <h3>⭐ Versiones y Estrenos</h3>
+          <p>Cada episodio publicado en TVLed debe contar con una versión accesible para todo el público.</p>
+          <ul>
+            <li><strong>Edición Gratis Pública (Obligatoria):</strong> Disponible para cualquier espectador del portal.</li>
+            <li><strong>Edición Pagada Firmada (Opcional):</strong> Versión especial con escenas extra, comentarios o acceso con PIN autorizado por administración.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CONTENIDO PARA PUBLICAR -->
+    <section id="contenido-publicar" class="section-block">
+      <h2 class="section-title">2. Contenido Para Publicar</h2>
+      <p class="section-intro">
+        <strong>Los Contenidos Para Publicar</strong> son los contenidos que el creador va a publicar en TVLed. Dependiendo de cómo fue creado y editado tu episodio o serie, se aplicarán las siguientes reglas de revisión:
+      </p>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <span class="status-badge st-fanmade">Aviso Obligatorio</span>
+          <h3>🎨 Contenido Hecho Fanmade</h3>
+          <p>Por ejemplo, una cosa hecha <strong>Fanmade</strong> (basada en personajes o series existentes del estudio) debe tener obligatoriamente en la descripción el siguiente aviso:</p>
+          <div class="code-tag">(ESTE CONTENIDO FUE HECHO FANMADE)</div>
+        </div>
+
+        <div class="rule-card">
+          <span class="status-badge st-ai-hold">En Revisión</span>
+          <h3>🤖 Cosas hechas con Inteligencia Artificial</h3>
+          <p>Las cosas hechas completamente con <strong>Inteligencia Artificial</strong> serán <strong>retenidas e inspeccionadas</strong> por el equipo de TVLed antes de aprobar su salida al aire o al catálogo.</p>
+        </div>
+
+        <div class="rule-card">
+          <span class="status-badge st-hybrid">Procesado Correctamente</span>
+          <h3>🎬 IA + Animado y Editado por Humano</h3>
+          <p>Si la obra fue hecha con apoyo de <strong>Inteligencia Artificial, pero fue animada y editada por un humano</strong>, <strong>será procesada correctamente</strong> para su publicación en TVLed.</p>
+        </div>
+
+        <div class="rule-card">
+          <span class="status-badge st-approved">Aprobación Directa</span>
+          <h3>✍️ Cosas Hechas por Humanos</h3>
+          <p>Las cosas <strong>hechas por humanos</strong> (animación original en Roblox Studio, dibujo, actuación de voz y edición manual) <strong>serán aprobadas</strong> directamente si cumplen las normas familiares.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CLASIFICACIONES -->
+    <section id="clasificaciones" class="section-block">
+      <h2 class="section-title">3. Sistema de Clasificaciones TVLed</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Clasificación</th>
+              <th>Público</th>
+              <th>Qué permite</th>
+              <th>¿Sale en StreamKids?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="rating-pill r-tvg">TV-G</span></td>
+              <td>Público General (Todas las edades)</td>
+              <td>Comedia familiar, aventuras cotidianas, animación educativa y episodios sin sustos fuertes.</td>
+              <td><strong>Sí (Automático)</strong></td>
+            </tr>
+            <tr>
+              <td><span class="rating-pill r-tvpg">TV-PG</span></td>
+              <td>Supervisión Parental</td>
+              <td>Humor más intenso, bromas pesadas leves o suspenso moderado en finales de temporada.</td>
+              <td>Solo bajo revisión</td>
+            </tr>
+            <tr>
+              <td><span class="rating-pill r-tv14">TV-14</span></td>
+              <td>Mayores de 14 años</td>
+              <td>Episodios de misterio profundo, acción intensa o tramas dramáticas complejas.</td>
+              <td>No (Solo catálogo TVLed)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. REQUISITOS TÉCNICOS DE ENTREGA -->
+    <section id="archivos" class="section-block">
+      <h2 class="section-title">4. Archivos que Debes Preparar</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Elemento</th>
+              <th>Formato</th>
+              <th>Especificación Recomendada</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Episodios / Tráilers</strong></td>
+              <td><code>.mp4</code> (H.264)</td>
+              <td>Resolución 1080p (1920×1080) o 720p a 30/60 FPS, audio estéreo limpio sin saturación.</td>
+            </tr>
+            <tr>
+              <td><strong>Portada Vertical (Poster)</strong></td>
+              <td><code>.jpg</code> o <code>.png</code></td>
+              <td>Proporción vertical <strong>2:3</strong> (ej. 1000×1500 px) estilo cartelera sin texto tapando los bordes.</td>
+            </tr>
+            <tr>
+              <td><strong>Logo Oficial de la Serie</strong></td>
+              <td><code>.png</code> transparente</td>
+              <td>Fondo 100% transparente (canal alfa real) para mostrarse encima de la portada y en el modal.</td>
+            </tr>
+            <tr>
+              <td><strong>Tema Musical Oficial (Opcional)</strong></td>
+              <td><code>.mp3</code></td>
+              <td>Pista principal de la serie (máx. 700 KB para carga directa o enlace limpio) con nombre del compositor.</td>
+            </tr>
+            <tr>
+              <td><strong>Guion / Libreto</strong></td>
+              <td>Google Docs o PDF</td>
+              <td>Dividido por actos (<code>INT</code>, <code>MID</code>, <code>DTT</code>, <code>NDO</code>, <code>CLMX</code>) con lista de personajes y clasificación sugerida.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. FORMULARIO PARA PROPONER UNA SERIE -->
+    <section id="postular" class="section-block">
+      <div class="apply-box">
+        <h2 class="section-title" style="margin-bottom:8px;">5. Solicitar Publicación de Serie en TVLed</h2>
+        <p style="font-size:13.5px; color:var(--text-muted);">Llena esta ficha para registrar tu propuesta y revisarla con la administración de <strong>TVLed Studios</strong>.</p>
+
+        <form id="proposalForm" onsubmit="submitProposal(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Nombre del Creador / Estudio</label>
+              <input type="text" id="propCreator" placeholder="Ej. Alan / TVLed Studios" required />
+            </div>
+
+            <div class="form-group">
+              <label>Título de la Serie</label>
+              <input type="text" id="propTitle" placeholder="Ej. La Familia De Alan" required />
+            </div>
+
+            <div class="form-group">
+              <label>Tipo de Producción</label>
+              <select id="propProductionType">
+                <option value="Hecho por Humanos">Hecho por Humanos (Aprobación directa)</option>
+                <option value="IA + Animado y Editado por Humano">Hecho por IA + Animado y Editado por Humano</option>
+                <option value="Fanmade">Fanmade (Incluye aviso obligatorio)</option>
+                <option value="Inteligencia Artificial">Hecho con Inteligencia Artificial (Sujeto a inspección)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Herramienta Principal</label>
+              <select id="propTool">
+                <option value="Roblox Studio">Roblox Studio</option>
+                <option value="Scratch">Scratch</option>
+                <option value="Animación 2D / 3D">Animación 2D / 3D</option>
+                <option value="Grabación Live-Action">Grabación Live-Action</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Clasificación Solicitada</label>
+              <select id="propRating">
+                <option value="TV-G">TV-G (Apto para StreamKids)</option>
+                <option value="TV-PG">TV-PG (Supervisión Parental)</option>
+                <option value="TV-14">TV-14 (Episodios Intensos)</option>
+              </select>
+            </div>
+
+            <div class="form-group full">
+              <label>Sinopsis y Lista de Personajes Principales</label>
+              <textarea id="propSynopsis" placeholder="Describe de qué trata la serie (si es Fanmade recuerda incluir: (ESTE CONTENIDO FUE HECHO FANMADE))..." required></textarea>
+            </div>
+          </div>
+
+          <label class="checkbox-row">
+            <input type="checkbox" required />
+            <span>Confirmo que mi serie cumple con las normas familiares de TVLed y tiene música libre de copyright o con créditos autorizados.</span>
+          </label>
+
+          <button type="submit" class="btn-submit">Generar Ficha de Registro</button>
+          <div id="proposalStatus" class="status-msg"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    TVLed Broadcasting Station • Normas Editoriales y Técnicas • Contenido apto disponible en StreamKids
+  </footer>
+
+  <script>
+    function submitProposal(e) {
+      e.preventDefault();
+      const creator = document.getElementById("propCreator").value.trim();
+      const title = document.getElementById("propTitle").value.trim();
+      const prodType = document.getElementById("propProductionType").value;
+      const tool = document.getElementById("propTool").value;
+      const rating = document.getElementById("propRating").value;
+      let synopsis = document.getElementById("propSynopsis").value.trim();
+
+      if (prodType === "Fanmade" && !synopsis.includes("(ESTE CONTENIDO FUE HECHO FANMADE)")) {
+        synopsis = `(ESTE CONTENIDO FUE HECHO FANMADE) ${synopsis}`;
+        document.getElementById("propSynopsis").value = synopsis;
+      }
+
+      const summary = `SOLICITUD TVLED STUDIOS | Serie: ${title} | Creador: ${creator} | Origen: ${prodType} | Motor: ${tool} | Clasificación: ${rating} | Sinopsis: ${synopsis}`;
+      navigator.clipboard?.writeText(summary).catch(() => {});
+
+      const status = document.getElementById("proposalStatus");
+      status.style.display = "block";
+      status.textContent = `✓ ¡Ficha de "${title}" (${prodType}) lista y copiada al portapapeles! Ya puedes enviarla o aprobarla en el Panel de TVLed Studio.`;
+    }
+  </script>
+</body>
+</html>
